@@ -1,0 +1,328 @@
+---
+import Window from '../components/Window.astro';
+import '../styles/xp.css';
+import { SERVICES, FAQS } from '../data/services';
+import { REFERENCES, REFERENCE_GROUPS } from '../data/references';
+import { reasons, steps, typicalJobs } from '../data/home';
+import { prehled, cenik, dulezite } from '../data/cenik';
+import { zarizeni } from '../data/pruvodce';
+import { zabezpeceni } from '../data/zabezpeceni';
+import { ulohy } from '../data/ulohy';
+import { SITE_TITLE, SITE_DESCRIPTION, CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_DESCRIPTION } from '../data/site';
+
+const emoji = { 'device-desktop': '🖥️', wifi: '📶', server: '🗄️', shield: '🛡️', mail: '✉️', settings: '⚙️' };
+const posts = Object.entries(import.meta.glob('../content/blog/*.md', { eager: true }))
+  .map(([path, mod]) => ({ slug: path.split('/').pop().replace('.md', ''), ...mod.frontmatter, Content: mod.Content }))
+  .filter((p) => !p.draft)
+  .sort((a, b) => new Date(b.date) - new Date(a.date));
+const day = (d) => new Date(d).toLocaleDateString('cs-CZ');
+const whatToSend = [
+  'Jaké zařízení řešíte (počítač, tiskárna, NAS, síť) a jaký má typ nebo model',
+  'Co přesně nefunguje a od kdy, ideálně s chybovou hláškou nebo fotkou obrazovky',
+  'Kdy se vám to hodí a jestli jde o osobní návštěvu, nebo pomoc na dálku',
+];
+const apps = [
+  ['vitejte', '👋', 'Vítejte'],
+  ['pruvodce', '🧭', 'Co se stalo?'],
+  ['zabezpeceni', '🛡️', 'Zabezpečení'],
+  ['sluzby', '🛠️', 'Služby'],
+  ['cenik', '💰', 'Ceník'],
+  ['reference', '📁', 'Reference'],
+  ['blog', '📰', 'Blog'],
+  ['faq', '❓', 'Dotazy'],
+  ['o-mne', '👤', 'Proč Lukáš'],
+  ['opravweb', '🌐', 'OpravWeb'],
+  ['kontakt', '📞', 'Kontakt'],
+  ['kos', '🗑️', 'Koš'],
+];
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{SITE_TITLE}</title>
+    <meta name="description" content={SITE_DESCRIPTION} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="desktop">
+      <div class="icons">
+        {apps.filter(([id]) => id !== 'vitejte').map(([id, i, t]) => (
+          <button class="icon" data-open={id}><span>{i}</span>{t}</button>
+        ))}
+      </div>
+
+      <Window id="vitejte" title="Vítejte" icon="👋" w={560} h={500} x={140} y={30}>
+        <h1>IT, které funguje. Doma i ve firmě.</h1>
+        <p>Opravuji počítače a tiskárny. Nastavuji domácí i firemní sítě, servery a NAS. Pomáhám s vývojem webů, automatizací úkonů i technickými problémy, na které ostatní nemají čas nebo chuť.</p>
+        <p>Od zapomenutého hesla k Wi-Fi až po vlastní cloudové úložiště.</p>
+        <p><b>Osobně:</b> Rakovník a okolí. <b>Vzdáleně:</b> Kdekoliv.<br />Poctivě a spolehlivě již 10 let.</p>
+        <p class="row">
+          <a class="xp-btn" href={CONTACT_MAILTO}>Domluvit pomoc</a>
+          <button class="xp-btn" data-open="pruvodce">Co se stalo?</button>
+          <button class="xp-btn" data-open="sluzby">Prohlédnout služby</button>
+        </p>
+        <fieldset>
+          <legend>Znáte to?</legend>
+          <ul class="plain">
+            {typicalJobs.map((j) => <li>✔ {j}</li>)}
+          </ul>
+        </fieldset>
+      </Window>
+
+      <Window id="pruvodce" title="Průvodce – Co se stalo?" icon="🧭" w={560} h={470} x={170} y={30}>
+        <div class="wiz" data-wizard>
+          <div class="wiz-head"><b data-wiz-title></b><span data-wiz-sub></span></div>
+          <div class="wiz-body">
+            <section data-step>
+              <div class="tiles">
+                {zarizeni.map((d) => <button class="tile" data-device={d.id}><span>{d.icon}</span>{d.title}</button>)}
+              </div>
+            </section>
+            <section data-step hidden>
+              {zarizeni.map((d) => (
+                <div data-symptoms={d.id} hidden>
+                  {d.symptoms.map((x) => <label class="chk"><input type="checkbox" value={x.id} />{x.text}</label>)}
+                </div>
+              ))}
+            </section>
+            <section data-step hidden><div data-result></div></section>
+            <div class="defrag" data-defrag hidden>
+              <p data-defrag-label>Analyzuji zařízení…</p>
+              <div class="blocks" data-blocks></div>
+              <div class="bar"><i data-bar></i></div>
+            </div>
+          </div>
+          <div class="wiz-foot">
+            <button class="xp-btn" data-back>&lt; Zpět</button>
+            <button class="xp-btn" data-next>Další &gt;</button>
+            <button class="xp-btn" data-cancel>Zrušit</button>
+          </div>
+          <script is:inline type="application/json" id="pruvodce-data" set:html={JSON.stringify({ devices: zarizeni, posts: Object.fromEntries(posts.map((p) => [p.slug, p.title])), mail: CONTACT_EMAIL })}></script>
+        </div>
+      </Window>
+
+      <Window id="zabezpeceni" title="Centrum zabezpečení" icon="🛡️" w={560} h={480} x={190} y={40}>
+        <div class="sc-head"><b>Centrum zabezpečení</b><span>Zkontrolujte, jak je na tom vaše IT. Odpovědi se nikam neodesílají.</span></div>
+        <div data-sc>
+          <div class="sc-sum" data-sum></div>
+          <ul class="plain">
+            {zabezpeceni.map((i) => (
+              <li class="sc-row" data-row>
+                <div class="sc-top"><span>🛡️</span><b>{i.title}</b><span class="pill" data-pill>Neurčeno</span></div>
+                <p>{i.question}</p>
+                <div>
+                  <label><input type="radio" name={`sc-${i.id}`} value="1" /> Ano</label>
+                  <label><input type="radio" name={`sc-${i.id}`} value="0" /> Ne</label>
+                </div>
+                <div class="sc-tip" hidden data-tip>
+                  <p>{i.tip}</p>
+                  {i.post && <button class="link" data-open={`post-${i.post}`}>Přečíst: {posts.find((p) => p.slug === i.post)?.title}</button>}
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p class="row"><button class="xp-btn" data-open="kontakt">Projít to společně</button></p>
+        </div>
+      </Window>
+
+      <Window id="ulohy" title="Správce úloh Windows" icon="📊" w={580} h={400} x={210} y={60}>
+        <div class="tm">
+          <div class="tm-list">
+            <table class="tbl tm-tbl">
+              <thead><tr><th>Název procesu</th><th>CPU</th><th>Paměť</th><th>Popis</th></tr></thead>
+              <tbody>
+                {ulohy.map((u) => (
+                  <tr data-proc data-msg={u.msg} data-cpu={u.cpu}>
+                    <td>{u.name}</td><td data-cpu-cell>{String(u.cpu).padStart(2, '0')}</td><td>{u.mem}</td><td>{u.desc}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="tm-msg" data-tm-msg>Vyberte proces ze seznamu.</p>
+          <div class="tm-foot"><span data-tm-stat></span><button class="xp-btn" data-tm-kill disabled>Ukončit proces</button></div>
+        </div>
+      </Window>
+
+      <Window id="cmd" title="C:\WINDOWS\system32\cmd.exe" icon="⬛" w={580} h={360} x={240} y={70}>
+        <div class="cmd" data-cmd>
+          <div class="cmd-out" data-cmd-out></div>
+          <label class="cmd-line"><span>C:\Users\Zakaznik&gt;</span><input data-cmd-in autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Příkaz" /></label>
+        </div>
+      </Window>
+
+      <Window id="sluzby" title="Služby – Průzkumník" icon="🛠️" w={580} h={460} x={190} y={50}>
+        <ul class="svc">
+          {SERVICES.map((s) => (
+            <li>
+              <span>{emoji[s.icon]}</span>
+              <div>
+                <b>{s.title}</b><br />{s.summary}
+                <ul class="plain pts">{s.points.map((p) => <li>• {p}</li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Window>
+
+      <Window id="cenik" title="Ceník.xls" icon="💰" w={600} h={480} x={210} y={40}>
+        <p>Úvodní posouzení problému je nezávazné a zdarma. Placená práce začíná až po odsouhlasení rozsahu a ceny.</p>
+        <fieldset>
+          <legend>Rychlý přehled</legend>
+          <table class="tbl">
+            <tbody>
+              {prehled.map(([n, d, p]) => (
+                <tr><td><b>{n}</b><br /><span class="note">{d}</span></td><td>{p}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </fieldset>
+        {cenik.map((g) => (
+          <fieldset>
+            <legend>{g.title}</legend>
+            <table class="tbl">
+              <thead><tr><th>Služba</th><th>Orientační cena</th></tr></thead>
+              <tbody>
+                {g.rows.map(([n, p]) => (
+                  <tr><td>{n}</td><td>{p}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </fieldset>
+        ))}
+        <fieldset>
+          <legend>Důležité informace</legend>
+          <ul class="plain">{dulezite.map((d) => <li>• {d}</li>)}</ul>
+        </fieldset>
+      </Window>
+
+      <Window id="reference" title="Reference" icon="📁" w={560} h={440} x={220} y={40}>
+        {REFERENCE_GROUPS.map((g) => (
+          <fieldset>
+            <legend>{g.title}</legend>
+            {g.note && <p class="note">{g.note}</p>}
+            <ul class="svc">
+              {REFERENCES.filter((r) => r.group === g.id).map((r) => (
+                <li>
+                  <div>
+                    <b>{r.name}</b> <span class="note">{r.category}</span><br />{r.description}
+                    <p class="tags">{r.tags.map((t) => <span class="tag">{t}</span>)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+        ))}
+      </Window>
+
+      <Window id="blog" title="Blog – Průzkumník" icon="📰" w={520} h={420} x={160} y={60}>
+        <ul class="svc">
+          {posts.map((p) => (
+            <li>
+              <div>
+                <button class="link" data-open={`post-${p.slug}`}>{p.title}</button><br />
+                <span class="note">{day(p.date)}</span> {p.description}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Window>
+
+      {posts.map((p, i) => (
+        <Window id={`post-${p.slug}`} title={`${p.title}.txt`} icon="📄" w={540} h={440} x={120 + (i % 4) * 18} y={30 + (i % 4) * 18}>
+          <article class="prose">
+            <h1>{p.title}</h1>
+            <p class="note">{day(p.date)} · {(p.tags ?? []).join(', ')}</p>
+            <p.Content />
+          </article>
+        </Window>
+      ))}
+
+      <Window id="faq" title="Časté dotazy" icon="❓" w={540} h={420} x={200} y={50}>
+        {FAQS.map((f) => (
+          <details>
+            <summary>{f.question}</summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </Window>
+
+      <Window id="o-mne" title="Proč Lukáš" icon="👤" w={560} h={440} x={170} y={40}>
+        <ul class="svc">
+          {reasons.map((r) => <li><div><b>{r.title}</b><br />{r.text}</div></li>)}
+        </ul>
+        <fieldset>
+          <legend>Jak to probíhá</legend>
+          <ol class="plain">
+            {steps.map((s) => <li><b>{s.title}.</b> {s.description}</li>)}
+          </ol>
+        </fieldset>
+      </Window>
+
+      <Window id="opravweb" title="OpravWeb – weby a jejich opravy" icon="🌐" w={520} h={400} x={230} y={50}>
+        <h1>Potřebujete pomoct s webem?</h1>
+        <p>Kromě počítačů a tiskáren se věnuji i webovým stránkám. Samostatný web OpravWeb je určený pro majitele firem a živnostníky, kterým nefunguje web nebo ho potřebují nový.</p>
+        <fieldset>
+          <legend>Co tam najdete</legend>
+          <ul class="plain">
+            <li>✔ Tvorba jednostránkových i firemních webů</li>
+            <li>✔ Opravy formulářů, zobrazení na mobilu a chyb po aktualizaci</li>
+            <li>✔ Technická správa, rychlost webu a základní SEO</li>
+            <li>✔ Nasazení na hosting, domény a e-mail</li>
+          </ul>
+        </fieldset>
+        <p>Úvodní posouzení problému je nezávazné a zdarma.</p>
+        <p class="row">
+          <a class="xp-btn" href="https://www.opravweb.cz" target="_blank" rel="noopener">Otevřít OpravWeb</a>
+        </p>
+        <p class="note">Odkaz se otevře v novém okně prohlížeče.</p>
+      </Window>
+
+      <Window id="kontakt" title="Nová zpráva" icon="📞" w={440} h={500} x={260} y={30}>
+        <p>{CONTACT_DESCRIPTION}</p>
+        <form data-mail={CONTACT_EMAIL}>
+          <label>Jméno<input name="name" required /></label>
+          <label>Telefon<input name="phone" type="tel" /></label>
+          <label>Co se děje?<textarea name="msg" rows="5" required></textarea></label>
+          <p class="row"><button class="xp-btn" type="submit">Odeslat</button></p>
+        </form>
+        <p>Nebo rovnou: <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a></p>
+        <fieldset>
+          <legend>Stačí tři věci</legend>
+          <ul class="plain">{whatToSend.map((w) => <li>✔ {w}</li>)}</ul>
+        </fieldset>
+      </Window>
+
+      <Window id="kos" title="Koš" icon="🗑️" w={360} h={230} x={190} y={110}>
+        <p>Koš je prázdný. Soubory, které jste nezálohovali, už tu bohužel nejsou.</p>
+        <p class="row"><button class="xp-btn" data-open="blog">Přečíst o zálohování</button></p>
+      </Window>
+    </main>
+
+    <nav class="menu" aria-label="Nabídka Start">
+      <header><span>🧑‍💻</span>Zákazník</header>
+      <ul>
+        {apps.map(([id, i, t]) => (
+          <li><button data-open={id}><span>{i}</span>{t}</button></li>
+        ))}
+        <li><button data-open="cmd"><span>⬛</span>Příkazový řádek</button></li>
+        <li><button data-open="ulohy"><span>📊</span>Správce úloh</button></li>
+      </ul>
+      <footer><button data-off>🔌 Vypnout počítač</button></footer>
+    </nav>
+
+    <footer class="taskbar">
+      <button class="start" aria-label="Start"><span>⊞</span>start</button>
+      <div class="tasks"></div>
+      <div class="tray"><span>🛡️</span><span class="clock"></span></div>
+    </footer>
+
+    <div class="off"><p>Počítač je vypnutý.<br /><small>Klikněte pro spuštění.</small></p></div>
+
+    <script>
+      import '../scripts/desktop.js';
+    </script>
+  </body>
+</html>

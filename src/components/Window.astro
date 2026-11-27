@@ -1,0 +1,13 @@
+---
+const { id, title, icon, w = 420, h = 320, x = 80, y = 60 } = Astro.props;
+---
+<section class="win hidden" id={id} data-title={title} data-icon={icon} style={`--w:${w}px;--h:${h}px;left:${x}px;top:${y}px`}>
+  <header class="titlebar">
+    <span>{icon}</span>
+    <span class="ttl">{title}</span>
+    <button data-act="min" aria-label="Minimalizovat">_</button>
+    <button data-act="max" aria-label="Maximalizovat">□</button>
+    <button data-act="close" class="x" aria-label="Zavřít">✕</button>
+  </header>
+  <div class="body"><slot /></div>
+</section>

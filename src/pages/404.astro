@@ -1,0 +1,39 @@
+---
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>404 | Lukáš</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0000aa; color: #fff; }
+      main {
+        max-width: 760px;
+        padding: 6vh 24px;
+        font: 16px/1.6 "Lucida Console", "Courier New", monospace;
+      }
+      h1 { display: inline-block; margin: 0 0 24px; padding: 2px 10px; color: #0000aa; background: #fff; font-size: 16px; }
+      p { margin: 0 0 18px; }
+      a { color: #fff; }
+      .blink { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Lukáš</h1>
+      <p>Na této stránce došlo k závažné chybě 404. Požadovaná stránka nebyla nalezena a systém byl zastaven, aby nedošlo k poškození vašeho dobrého dojmu.</p>
+      <p>* Stiskněte libovolnou klávesu nebo <a href="/">klikněte sem</a> a vrátíte se na plochu.<br />* Pokud se chyba bude opakovat, zavolejte nám. Rádi pomůžeme.</p>
+      <p>Technické informace: PAGE_NOT_FOUND (0x00000194)</p>
+      <p>Stiskněte libovolnou klávesu pro pokračování <span class="blink">_</span></p>
+    </main>
+    <script>
+      const home = () => { location.href = '/'; };
+      addEventListener('keydown', home);
+      addEventListener('pointerdown', home);
+    </script>
+  </body>
+</html>
