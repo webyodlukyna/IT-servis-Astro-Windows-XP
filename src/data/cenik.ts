@@ -95,5 +95,5 @@ export const dulezite = [
   'U rozsáhlejších zakázek, migrací a dlouhodobé spolupráce připravím individuální cenovou nabídku.',
   'Úvodní posouzení problému a nezávazná konzultace jsou zdarma. Před zahájením placené práce vždy znáte cenu.',
   'U poškozených disků a datových úložišť nelze předem garantovat úspěšnou obnovu dat.',
-  'Osobní návštěvy mimo okolí Rakovníka a případné cestovní náklady domlouváme individuálně.',
+  'Osobní návštěvy mimo okolí vašeho města a případné cestovní náklady domlouváme individuálně.',
 ];

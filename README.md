@@ -2,6 +2,8 @@
 
 Šablona webu pro IT servis a technickou pomoc ve stylu plochy Windows XP. Postavená v [Astru](https://astro.build), bez UI frameworku, s jedním malým JavaScriptem a jedním CSS souborem.
 
+Obsah v repozitáři je ukázkový (název „IT Pomoc“, e-mail `info@example.com`, ceny, reference, články). Nahraď ho vlastním.
+
 Návštěvník dostane plochu s ikonami, okny, která lze přetahovat, Start menu a hlavní panel s hodinami. Pod tím je normální obsah firemního webu: služby, ceník, reference, blog, časté dotazy a kontakt.
 
 > Projekt je fanouškovská stylizace. S Microsoftem nijak nesouvisí a nepoužívá žádné jeho soubory, písma ani zvuky. Ikony jsou emoji, vzhled je čisté CSS a úvodní zvuk se generuje přes WebAudio.

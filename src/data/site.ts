@@ -1,13 +1,11 @@
-export const SITE_NAME = 'Lukáš';
-export const SITE_TITLE =
-  'Lukáš - IT pomoc, servis, sítě a servery';
-export const SITE_URL = 'https://opravweb.cz';
+export const SITE_NAME = 'IT Pomoc';
+export const SITE_TITLE = 'IT Pomoc - servis, sítě a servery';
+export const SITE_URL = 'https://example.com';
 export const SITE_DESCRIPTION =
-  'IT pomoc doma i ve firmě: počítače, tiskárny, sítě, servery a NAS, zálohování, e-maily a automatizace. Cena předem. Rakovník a okolí, na dálku kdekoliv.';
-export const CITY = 'Rakovník';
-export const CONTACT_EMAIL = 'info@opravweb.cz';
-export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Poptávka z webu Lukáš')}`;
-export const SOURCE_URL = 'https://github.com/nicomiguelino/astro-seasons';
+  'IT pomoc doma i ve firmě: počítače, tiskárny, sítě, servery a NAS, zálohování, e-maily a automatizace. Cena předem. Osobně ve vašem městě, na dálku kdekoliv.';
+export const CITY = 'Vaše město';
+export const CONTACT_EMAIL = 'info@example.com';
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Poptávka z webu IT Pomoc')}`;
 export const SERVICES_DESCRIPTION =
   'Počítače a IT servis, sítě, servery a NAS, zabezpečení a zálohování, domény a e-maily, automatizace a technická výpomoc.';
 export const REFERENCES_DESCRIPTION =

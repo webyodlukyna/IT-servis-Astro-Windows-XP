@@ -135,7 +135,7 @@ off.addEventListener('click', () => off.classList.remove('on'));
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
-  const subject = encodeURIComponent(`Poptávka z webu Lukáš: ${f.get('name')}`);
+  const subject = encodeURIComponent(`Poptávka z webu IT Pomoc: ${f.get('name')}`);
   const body = encodeURIComponent(`${f.get('msg')}\n\nTelefon: ${f.get('phone')}`);
   location.href = `mailto:${e.target.dataset.mail}?subject=${subject}&body=${body}`;
 });
@@ -234,7 +234,6 @@ const cmdWindows = {
   blog: 'blog',
   dotazy: 'faq',
   kontakt: 'kontakt',
-  opravweb: 'opravweb',
   pruvodce: 'pruvodce',
   zabezpeceni: 'zabezpeceni',
   ulohy: 'ulohy',
@@ -251,7 +250,7 @@ const cmdCommands = {
     [
       'Dostupné příkazy:',
       '',
-      'sluzby, cenik, reference, blog, dotazy, kontakt, opravweb',
+      'sluzby, cenik, reference, blog, dotazy, kontakt',
       '    otevře příslušné okno',
       'pruvodce, zabezpeceni, ulohy',
       '    otevře nástroje',
@@ -267,7 +266,7 @@ const cmdCommands = {
   cls: () => {
     cmdOut.textContent = '';
   },
-  ver: () => cmdPrint('Lukáš IT Servis [Verze 1.0]'),
+  ver: () => cmdPrint('IT Pomoc [Verze 1.0]'),
   date: () => cmdPrint(`Aktuální datum: ${new Date().toLocaleDateString('cs-CZ')}`),
   time: () => cmdPrint(`Aktuální čas: ${new Date().toLocaleTimeString('cs-CZ')}`),
   whoami: () => cmdPrint('zakaznik\\host'),
@@ -304,7 +303,7 @@ const cmdRun = (raw) => {
   }
 };
 
-cmdPrint('Lukáš IT Servis [Verze 1.0]');
+cmdPrint('IT Pomoc [Verze 1.0]');
 cmdPrint('Napište help pro seznam příkazů.');
 cmdPrint('');
 
@@ -396,7 +395,7 @@ const build = () => {
   const d = wizData.devices.find((x) => x.id === device);
   const picked = d.symptoms.filter((s) => chosen().includes(s.id));
   const slugs = [...new Set([...picked.map((s) => s.post), d.post])].filter((p) => p && wizData.posts[p]);
-  const subject = encodeURIComponent(`Poptávka z webu Lukáš: ${d.title}`);
+  const subject = encodeURIComponent(`Poptávka z webu IT Pomoc: ${d.title}`);
   const body = encodeURIComponent(
     `Zařízení: ${d.title}\nPotíže:\n${picked.map((s) => `- ${s.text}`).join('\n')}\n\nKdy to začalo a jaká se objevila hláška:\n`,
   );

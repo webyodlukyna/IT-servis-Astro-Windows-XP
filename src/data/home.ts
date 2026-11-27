@@ -11,8 +11,8 @@ export const typicalJobs = [
 export const reasons = [
   {
     icon: 'award',
-    title: '10 let zkušeností',
-    text: 'Poctivě a spolehlivě již 10 let, doma i ve firmách. Osobně i na dálku.',
+    title: 'Zkušenosti z praxe',
+    text: 'Poctivě a spolehlivě, doma i ve firmách. Osobně i na dálku.',
   },
   {
     icon: 'calculator',
@@ -31,8 +31,8 @@ export const reasons = [
   },
   {
     icon: 'map-pin',
-    title: 'Z Rakovníka pro celou ČR',
-    text: 'Osobně v Rakovníku a okolí, na dálku po celé republice přes vzdálené přístupy či třeba zaslání kurýrem a podobně.',
+    title: 'Osobně i na dálku',
+    text: 'Osobně ve vašem městě a okolí, na dálku po celé republice přes vzdálené přístupy.',
   },
 ];
 

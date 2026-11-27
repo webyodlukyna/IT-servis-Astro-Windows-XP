@@ -8,7 +8,7 @@ import { prehled, cenik, dulezite } from '../data/cenik';
 import { zarizeni } from '../data/pruvodce';
 import { zabezpeceni } from '../data/zabezpeceni';
 import { ulohy } from '../data/ulohy';
-import { SITE_TITLE, SITE_DESCRIPTION, CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_DESCRIPTION } from '../data/site';
+import { SITE_TITLE, SITE_DESCRIPTION, CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_DESCRIPTION, CITY } from '../data/site';
 
 const emoji = { 'device-desktop': '🖥️', wifi: '📶', server: '🗄️', shield: '🛡️', mail: '✉️', settings: '⚙️' };
 const posts = Object.entries(import.meta.glob('../content/blog/*.md', { eager: true }))
@@ -30,8 +30,7 @@ const apps = [
   ['reference', '📁', 'Reference'],
   ['blog', '📰', 'Blog'],
   ['faq', '❓', 'Dotazy'],
-  ['o-mne', '👤', 'Proč Lukáš'],
-  ['opravweb', '🌐', 'OpravWeb'],
+  ['o-mne', '👤', 'O mně'],
   ['kontakt', '📞', 'Kontakt'],
   ['kos', '🗑️', 'Koš'],
 ];
@@ -57,7 +56,7 @@ const apps = [
         <h1>IT, které funguje. Doma i ve firmě.</h1>
         <p>Opravuji počítače a tiskárny. Nastavuji domácí i firemní sítě, servery a NAS. Pomáhám s vývojem webů, automatizací úkonů i technickými problémy, na které ostatní nemají čas nebo chuť.</p>
         <p>Od zapomenutého hesla k Wi-Fi až po vlastní cloudové úložiště.</p>
-        <p><b>Osobně:</b> Rakovník a okolí. <b>Vzdáleně:</b> Kdekoliv.<br />Poctivě a spolehlivě již 10 let.</p>
+        <p><b>Osobně:</b> {CITY} a okolí. <b>Vzdáleně:</b> Kdekoliv.<br />Poctivě a spolehlivě.</p>
         <p class="row">
           <a class="xp-btn" href={CONTACT_MAILTO}>Domluvit pomoc</a>
           <button class="xp-btn" data-open="pruvodce">Co se stalo?</button>
@@ -249,7 +248,7 @@ const apps = [
         ))}
       </Window>
 
-      <Window id="o-mne" title="Proč Lukáš" icon="👤" w={560} h={440} x={170} y={40}>
+      <Window id="o-mne" title="O mně" icon="👤" w={560} h={440} x={170} y={40}>
         <ul class="svc">
           {reasons.map((r) => <li><div><b>{r.title}</b><br />{r.text}</div></li>)}
         </ul>
@@ -259,25 +258,6 @@ const apps = [
             {steps.map((s) => <li><b>{s.title}.</b> {s.description}</li>)}
           </ol>
         </fieldset>
-      </Window>
-
-      <Window id="opravweb" title="OpravWeb – weby a jejich opravy" icon="🌐" w={520} h={400} x={230} y={50}>
-        <h1>Potřebujete pomoct s webem?</h1>
-        <p>Kromě počítačů a tiskáren se věnuji i webovým stránkám. Samostatný web OpravWeb je určený pro majitele firem a živnostníky, kterým nefunguje web nebo ho potřebují nový.</p>
-        <fieldset>
-          <legend>Co tam najdete</legend>
-          <ul class="plain">
-            <li>✔ Tvorba jednostránkových i firemních webů</li>
-            <li>✔ Opravy formulářů, zobrazení na mobilu a chyb po aktualizaci</li>
-            <li>✔ Technická správa, rychlost webu a základní SEO</li>
-            <li>✔ Nasazení na hosting, domény a e-mail</li>
-          </ul>
-        </fieldset>
-        <p>Úvodní posouzení problému je nezávazné a zdarma.</p>
-        <p class="row">
-          <a class="xp-btn" href="https://www.opravweb.cz" target="_blank" rel="noopener">Otevřít OpravWeb</a>
-        </p>
-        <p class="note">Odkaz se otevře v novém okně prohlížeče.</p>
       </Window>
 
       <Window id="kontakt" title="Nová zpráva" icon="📞" w={440} h={500} x={260} y={30}>

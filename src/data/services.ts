@@ -130,6 +130,6 @@ export const FAQS: Faq[] = [
   {
     question: 'Kde působíte?',
     answer:
-      'Osobně v Rakovníku a blízkém okolí, na dálku po celé České republice. U vzdálenější návštěvy se domluvíme předem na podmínkách.',
+      'Osobně ve vašem městě a blízkém okolí, na dálku po celé České republice. U vzdálenější návštěvy se domluvíme předem na podmínkách.',
   },
 ];
