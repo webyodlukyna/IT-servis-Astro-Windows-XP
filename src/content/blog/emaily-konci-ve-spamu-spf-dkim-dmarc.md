@@ -42,4 +42,4 @@ Pošlete zprávu na jinou adresu, třeba do Gmailu, a u zprávy zvolte zobrazen�
 
 Pokud výsledky ukazují chybu a nevíte, kam záznam vložit, nebo se pošta ztrácí i po opravě, je čas na kontrolu celé domény. Zkontroluji nastavení a opravím, co nesedí.
 
-Potřebujete poradit? [Napište mi](/kontakt/), s DNS a e-maily pomáhám i na dálku.
+Potřebujete poradit? [Napište mi](/#kontakt), s DNS a e-maily pomáhám i na dálku.

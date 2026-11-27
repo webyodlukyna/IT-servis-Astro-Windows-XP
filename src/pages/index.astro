@@ -8,18 +8,45 @@ import { prehled, cenik, dulezite } from '../data/cenik';
 import { zarizeni } from '../data/pruvodce';
 import { zabezpeceni } from '../data/zabezpeceni';
 import { ulohy } from '../data/ulohy';
-import { SITE_TITLE, SITE_DESCRIPTION, CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_DESCRIPTION, CITY } from '../data/site';
+import { SITE_NAME, SITE_URL, SITE_TITLE, SITE_DESCRIPTION, CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_DESCRIPTION, CITY } from '../data/site';
+import Seo from '../components/Seo.astro';
+import { posts } from '../lib/posts';
 
 const emoji = { 'device-desktop': '🖥️', wifi: '📶', server: '🗄️', shield: '🛡️', mail: '✉️', settings: '⚙️' };
-const posts = Object.entries(import.meta.glob('../content/blog/*.md', { eager: true }))
-  .map(([path, mod]) => ({ slug: path.split('/').pop().replace('.md', ''), ...mod.frontmatter, Content: mod.Content }))
-  .filter((p) => !p.draft)
-  .sort((a, b) => new Date(b.date) - new Date(a.date));
 const day = (d) => new Date(d).toLocaleDateString('cs-CZ');
 const whatToSend = [
   'Jaké zařízení řešíte (počítač, tiskárna, NAS, síť) a jaký má typ nebo model',
   'Co přesně nefunguje a od kdy, ideálně s chybovou hláškou nebo fotkou obrazovky',
   'Kdy se vám to hodí a jestli jde o osobní návštěvu, nebo pomoc na dálku',
+];
+const siteUrl = new URL('/', SITE_URL).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${siteUrl}#business`,
+    name: SITE_NAME,
+    url: siteUrl,
+    description: SITE_DESCRIPTION,
+    email: CONTACT_EMAIL,
+    inLanguage: 'cs',
+    address: { '@type': 'PostalAddress', addressLocality: CITY, addressCountry: 'CZ' },
+    areaServed: [
+      { '@type': 'City', name: CITY },
+      { '@type': 'Country', name: 'Česko' },
+    ],
+    knowsAbout: SERVICES.map((s) => s.title),
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: siteUrl, inLanguage: 'cs' },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
 ];
 const apps = [
   ['vitejte', '👋', 'Vítejte'],
@@ -38,11 +65,7 @@ const apps = [
 <!doctype html>
 <html lang="cs">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>{SITE_TITLE}</title>
-    <meta name="description" content={SITE_DESCRIPTION} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Seo title={SITE_TITLE} description={SITE_DESCRIPTION} path="/" jsonLd={jsonLd} />
   </head>
   <body>
     <main class="desktop">
@@ -221,7 +244,7 @@ const apps = [
           {posts.map((p) => (
             <li>
               <div>
-                <button class="link" data-open={`post-${p.slug}`}>{p.title}</button><br />
+                <a class="link" href={`/blog/${p.slug}/`} data-open={`post-${p.slug}`}>{p.title}</a><br />
                 <span class="note">{day(p.date)}</span> {p.description}
               </div>
             </li>

@@ -44,12 +44,17 @@ src/
     pruvodce.ts             zařízení a příznaky pro průvodce
     zabezpeceni.ts          otázky pro Centrum zabezpečení
     ulohy.ts                procesy ve Správci úloh
+  lib/posts.ts              načtení článků
   pages/
     index.astro             plocha a všechna okna
     404.astro               modrá obrazovka
+    blog/[slug].astro       samostatná stránka článku
+    sitemap.xml.ts          generovaná sitemapa
+    robots.txt.ts           generovaný robots.txt
+    llms.txt.ts             generovaný llms.txt
   scripts/desktop.js        chování plochy, průvodce, příkazový řádek, zvuk
   styles/xp.css             veškerý vzhled
-public/                     favicon.svg, robots.txt
+public/                     favicon.svg, og.png
 ```
 
 ## Úprava obsahu
@@ -97,6 +102,14 @@ a řádek do pole `apps`, aby k němu vznikla ikona na ploše i položka ve Star
 ```
 
 Okno otevře kterékoli tlačítko nebo odkaz s atributem `data-open="moje-okno"`.
+
+## SEO
+
+- V `<head>` každé stránky je titulek, popis, canonical, robots, Open Graph, Twitter Card a strukturovaná data JSON-LD (`ProfessionalService`, `WebSite` a `FAQPage` na hlavní stránce, `BlogPosting` a `BreadcrumbList` u článků). Zajišťuje to komponenta `src/components/Seo.astro`.
+- Každý článek má kromě okna na ploše i vlastní stránku `/blog/slug/`, kterou umí indexovat vyhledávače.
+- Při buildu se generují `sitemap.xml`, `robots.txt` a `llms.txt` (soubory `src/pages/*.ts`). Seznam článků se do nich doplní sám.
+- V `src/data/site.ts` nastav `SITE_URL` na ostrou doménu, jinak budou canonical odkazy a sitemap mířit na ukázkovou adresu.
+- Sdílecí obrázek je `public/og.png` (1200×630), nahraď ho vlastním.
 
 ## Nasazení
 

@@ -1,0 +1,74 @@
+---
+import Seo from '../../components/Seo.astro';
+import '../../styles/xp.css';
+import { SITE_NAME, SITE_URL, AUTHOR_NAME } from '../../data/site';
+import { posts } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = post;
+const path = `/blog/${post.slug}/`;
+const url = new URL(path, SITE_URL).href;
+const siteUrl = new URL('/', SITE_URL).href;
+const iso = post.date.toISOString();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: iso,
+    dateModified: iso,
+    inLanguage: 'cs',
+    url,
+    mainEntityOfPage: url,
+    keywords: post.tags.join(', '),
+    author: { '@type': 'Person', name: AUTHOR_NAME },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: siteUrl },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: SITE_NAME, item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: post.title, item: url },
+    ],
+  },
+];
+const day = post.date.toLocaleDateString('cs-CZ');
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <Seo title={`${post.title} | ${SITE_NAME}`} description={post.description} path={path} type="article" published={iso} jsonLd={jsonLd} />
+  </head>
+  <body class="page">
+    <main class="desktop">
+      <article class="win article">
+        <header class="titlebar">
+          <span>📄</span>
+          <span class="ttl">{post.title}.txt</span>
+          <a class="close" href="/" aria-label="Zpět na plochu">✕</a>
+        </header>
+        <div class="body prose">
+          <h1>{post.title}</h1>
+          <p class="note">{day} · {post.tags.join(', ')}</p>
+          <Content />
+          <p class="row">
+            <a class="xp-btn" href="/">Zpět na plochu</a>
+            <a class="xp-btn" href="/#kontakt">Kontakt</a>
+          </p>
+        </div>
+      </article>
+    </main>
+    <footer class="taskbar">
+      <a class="start" href="/"><span>⊞</span>start</a>
+      <div class="tasks"><span class="task on">📄 {post.title}</span></div>
+      <div class="tray"><span>🛡️</span></div>
+    </footer>
+  </body>
+</html>

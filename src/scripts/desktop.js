@@ -108,7 +108,8 @@ wins.forEach((w) => {
 
 $$('[data-open]').forEach((el) => {
   const isIcon = el.classList.contains('icon');
-  el.addEventListener(isIcon && !coarse ? 'dblclick' : 'click', () => {
+  el.addEventListener(isIcon && !coarse ? 'dblclick' : 'click', (e) => {
+    e.preventDefault();
     open(el.dataset.open);
     menu.classList.remove('open');
   });
@@ -336,7 +337,12 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('.prose a[href^="/"]');
   if (!a) return;
   e.preventDefault();
-  const [first, second] = a.getAttribute('href').split('/').filter(Boolean);
+  const href = a.getAttribute('href');
+  if (href.startsWith('/#')) {
+    open(href.slice(2));
+    return;
+  }
+  const [first, second] = href.split('/').filter(Boolean);
   if (first === 'blog' && second) open(`post-${second}`);
   else if (routes[first]) open(routes[first]);
 });
@@ -487,4 +493,5 @@ wizBack.addEventListener('click', () => show(step - 1));
 $('[data-cancel]', wiz).addEventListener('click', () => close(document.getElementById('pruvodce')));
 show(0);
 
-open('vitejte');
+const startWin = document.getElementById(location.hash.slice(1));
+open(startWin?.classList.contains('win') ? startWin.id : 'vitejte');

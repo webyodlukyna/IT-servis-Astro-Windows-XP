@@ -41,4 +41,4 @@ Pokud je počítač jinak v pořádku, stačí často SSD, více paměti a vyči
 
 Než se do čehokoli pustíte, **zkontrolujte, že máte zálohu**. Při jakémkoli zásahu do disku je to základ.
 
-Nevíte si rady? [Napište mi](/kontakt/), většinu věcí lze zjistit i na dálku.
+Nevíte si rady? [Napište mi](/#kontakt), většinu věcí lze zjistit i na dálku.

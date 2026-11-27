@@ -37,4 +37,4 @@ Po větší aktualizaci Windows může přestat fungovat starý ovladač. Stáhn
 
 Pokud tiskárna hlásí chybu hardwaru, tiskne pruhy nebo se opakovaně zasekává papír, je čas na servis. U levných inkoustových modelů se oprava často nevyplatí. Řeknu vám to na rovinu a poradím, co dál.
 
-Nevíte si rady? [Napište mi](/kontakt/), tiskárnu lze často nastavit na dálku.
+Nevíte si rady? [Napište mi](/#kontakt), tiskárnu lze často nastavit na dálku.

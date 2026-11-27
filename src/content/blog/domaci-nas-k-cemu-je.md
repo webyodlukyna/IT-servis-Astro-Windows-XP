@@ -37,4 +37,4 @@ Pokud potřebujete jen občas zálohovat jeden počítač, bohatě stačí exter
 
 Zařízení potřebuje aktualizace, kontrolu stavu disků a ověření záloh. Rozumné je počítat s tím, že o něj někdo bude pravidelně pečovat.
 
-Zvažujete NAS? [Napište mi](/kontakt/), poradím, jestli se vám vyplatí, a pomůžu s výběrem i nastavením.
+Zvažujete NAS? [Napište mi](/#kontakt), poradím, jestli se vám vyplatí, a pomůžu s výběrem i nastavením.

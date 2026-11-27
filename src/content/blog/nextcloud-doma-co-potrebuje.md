@@ -35,4 +35,4 @@ Nextcloud je nutné pravidelně aktualizovat, protože je dostupný z internetu.
 
 Pokud nechcete nic spravovat, potřebujete jen pár gigabajtů a nevadí vám měsíční poplatek, je hotová služba pohodlnější. Nextcloud se vyplatí tam, kde záleží na kontrole nad daty, na velkém množství místa nebo na tom, že nechcete platit navždy.
 
-Chcete vlastní cloud? [Napište mi](/kontakt/), navrhnu řešení a postarám se o instalaci, zabezpečení i zálohy.
+Chcete vlastní cloud? [Napište mi](/#kontakt), navrhnu řešení a postarám se o instalaci, zabezpečení i zálohy.

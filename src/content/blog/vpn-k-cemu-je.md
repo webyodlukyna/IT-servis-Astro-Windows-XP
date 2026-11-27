@@ -38,4 +38,4 @@ Placená služba skryje vaši IP adresu před weby a zašifruje provoz mezi vám
 
 Pokud potřebujete vzdálený přístup, ale nechcete experimentovat s routerem a firewallem, nastavím VPN včetně pravidel a otestuji ji. U firem navrhnu i oddělení sítí.
 
-Potřebujete poradit? [Napište mi](/kontakt/), s nastavením pomáhám osobně i na dálku.
+Potřebujete poradit? [Napište mi](/#kontakt), s nastavením pomáhám osobně i na dálku.

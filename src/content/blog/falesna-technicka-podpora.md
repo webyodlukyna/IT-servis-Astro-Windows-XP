@@ -36,4 +36,4 @@ Zavolá vám „technik“, který tvrdí, že váš počítač je napadený, ne
 3. Pokud jste zadávali údaje k bankovnictví nebo platili, **okamžitě kontaktujte banku** a zablokujte kartu.
 4. Nechte počítač zkontrolovat.
 
-Pomoc s kontrolou a zabezpečením vám rád poskytnu. [Napište mi](/kontakt/).
+Pomoc s kontrolou a zabezpečením vám rád poskytnu. [Napište mi](/#kontakt).

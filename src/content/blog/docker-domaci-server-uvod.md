@@ -43,4 +43,4 @@ Pokud provozujete jednu jednoduchou službu a nechcete se o ni starat, může b�
 
 Pomůžu s návrhem serveru, nasazením služeb, zálohami i s převodem existující instalace do Dockeru.
 
-Nevíte si rady? [Napište mi](/kontakt/), s Dockerem a domácími servery pomáhám osobně i na dálku.
+Nevíte si rady? [Napište mi](/#kontakt), s Dockerem a domácími servery pomáhám osobně i na dálku.

@@ -39,4 +39,4 @@ Záloha, ze které jste nikdy nic neobnovili, je jen předpoklad. Aspoň jednou 
 
 Alespoň jedna kopie by neměla být trvale připojená k počítači nebo by měla umět uchovávat starší verze. Jinak může škodlivý program poškodit i zálohy.
 
-Chcete zálohování nastavit? [Napište mi](/kontakt/) a navrhnu řešení podle toho, co doma nebo ve firmě máte.
+Chcete zálohování nastavit? [Napište mi](/#kontakt) a navrhnu řešení podle toho, co doma nebo ve firmě máte.

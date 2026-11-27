@@ -15,3 +15,4 @@ export const BLOG_DESCRIPTION =
 export const TAGS_DESCRIPTION = 'Články seskupené podle témat';
 export const CONTACT_DESCRIPTION =
   'Napište mi, co nefunguje nebo co chcete nastavit. Ozvu se s konkrétním postupem a cenou ještě předtím, než se začne cokoli dělat.';
+export const AUTHOR_NAME = 'IT Pomoc';

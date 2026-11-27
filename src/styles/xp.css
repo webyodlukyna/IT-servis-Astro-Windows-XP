@@ -351,3 +351,10 @@ details p { margin: 0; padding: 8px; }
   .menu li button { padding: 5px 8px; }
   .menu li span { font-size: 20px; }
 }
+
+body.page { overflow: auto; }
+.page .desktop { height: auto; min-height: calc(100vh - 30px); min-height: calc(100dvh - 30px); padding: 20px 12px 52px; overflow: visible; }
+.win.article { position: relative; width: min(780px, 100%); height: auto; margin: 0 auto; }
+.win.article .body { overflow: visible; }
+.titlebar a.close { display: flex; align-items: center; justify-content: center; width: 21px; height: 21px; color: #fff; font-weight: bold; text-decoration: none; background: linear-gradient(135deg, #ee9478, #c13a14); border: 1px solid #fff; border-radius: 3px; }
+a.start { text-decoration: none; }
