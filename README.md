@@ -1,134 +1,138 @@
-# XP IT pomoc
+# XP IT Help
 
-Šablona webu pro IT servis a technickou pomoc ve stylu plochy Windows XP. Postavená v [Astru](https://astro.build), bez UI frameworku, s jedním malým JavaScriptem a jedním CSS souborem.
+A website template for an IT service and tech support business, styled as a Windows XP desktop. Built with [Astro](https://astro.build), no UI framework, one small JavaScript file and one CSS file.
 
-Obsah v repozitáři je ukázkový (název „IT Pomoc“, e-mail `info@example.com`, ceny, reference, články). Nahraď ho vlastním.
+The content in the repository is sample content (the name "IT Help", the email `info@example.com`, prices, references, articles). Replace it with your own.
 
-Návštěvník dostane plochu s ikonami, okny, která lze přetahovat, Start menu a hlavní panel s hodinami. Pod tím je normální obsah firemního webu: služby, ceník, reference, blog, časté dotazy a kontakt.
+Visitors get a desktop with icons, draggable windows, a Start menu and a taskbar with a clock. Below that sits the normal content of a business website: services, pricing, references, a blog, FAQ and contact.
 
-> Projekt je fanouškovská stylizace. S Microsoftem nijak nesouvisí a nepoužívá žádné jeho soubory, písma ani zvuky. Ikony jsou emoji, vzhled je čisté CSS a úvodní zvuk se generuje přes WebAudio.
+> This project is a fan-made stylisation. It is not affiliated with Microsoft and uses none of its files, fonts or sounds. The icons are emoji, the look is pure CSS and the startup sound is generated with WebAudio.
 
-## Co v tom je
+## What is in it
 
-- **Plocha ve stylu XP:** okna s přetahováním, minimalizací, maximalizací (i dvojklikem na titulek) a zavíráním, tlačítka oken na hlavním panelu, Start menu, hodiny a „vypnutí počítače“.
-- **Průvodce „Co se stalo?“:** klikací průvodce (zařízení, příznaky, výsledek) s animací ve stylu defragmentace. Na konci nabídne související články a předvyplněný e-mail.
-- **Centrum zabezpečení:** pět otázek, barevné stavy a souhrnné hodnocení s radami.
-- **Správce úloh:** parodie s živě se měnícími hodnotami. Otevře se ze Start menu nebo pravým kliknutím na hlavní panel.
-- **Příkazový řádek:** příkazy otevírají okna webu, plus pár vtipných (`help`, `dir`, `ping`, `format c:` a další), historie šipkami.
-- **Blog:** články v Markdownu, každý se otevře ve vlastním okně. Odkazy z článků na `/kontakt/`, `/sluzby/` a podobně otevírají příslušná okna.
-- **Mobil:** okna se na úzké obrazovce řadí na střed, Start menu se vejde a posouvá se uvnitř, vstupy mají 16 px proti zoomu v iOS.
-- **Přístupnost a pohyb:** animace respektují `prefers-reduced-motion`. Obsah (služby, ceník) je v HTML, takže ho vidí i vyhledávače.
-- **Stránka 404** ve stylu modré obrazovky.
+- **XP-style desktop:** windows you can drag, minimise, maximise (also by double-clicking the title bar) and close, window buttons on the taskbar, a Start menu, a clock and a "turn off computer" screen.
+- **"What happened?" wizard:** a click-through wizard (device, symptoms, result) with a defrag-style animation. At the end it offers related articles and a pre-filled email.
+- **Security Center:** five questions, coloured statuses and an overall rating with advice.
+- **Task Manager:** a parody with live-changing values. Opens from the Start menu or by right-clicking the taskbar.
+- **Command Prompt:** commands open the site's windows, plus a few jokes (`help`, `dir`, `ping`, `format c:` and more), with history on the arrow keys.
+- **Blog:** articles in Markdown, each one opens in its own window. Links from articles to `/contact/`, `/services/` and similar open the matching windows.
+- **Mobile:** windows centre on narrow screens, the Start menu fits and scrolls inside, and inputs use 16 px to prevent zoom on iOS.
+- **Accessibility and motion:** animations respect `prefers-reduced-motion`. The content (services, pricing) is in the HTML, so search engines can see it.
+- **404 page** styled as a blue screen.
 
-## Rychlý start
+## Quick start
 
 ```bash
 npm install
 npm run dev
 ```
 
-Web poběží na `http://localhost:4321`. Produkční build vytvoříš příkazem `npm run build` (výstup v `dist/`) a lokálně ho zkontroluješ příkazem `npm run preview`. Potřebuješ aktuální LTS verzi Node.js.
+The site runs at `http://localhost:4321`. Create a production build with `npm run build` (output in `dist/`) and check it locally with `npm run preview`. You need a current LTS version of Node.js.
 
-## Struktura
+## Structure
 
 ```
 src/
-  components/Window.astro   okno (titulek, tlačítka, obsah ve slotu)
-  content/blog/*.md         články
+  components/Window.astro   a window (title bar, buttons, content in the slot)
+  content/blog/*.md         articles
   data/
-    site.ts                 název, popisy, e-mail, město
-    services.ts             služby a časté dotazy
-    cenik.ts                ceník
-    references.ts           reference
-    home.ts                 úvodní okno: typické problémy, důvody, postup
-    pruvodce.ts             zařízení a příznaky pro průvodce
-    zabezpeceni.ts          otázky pro Centrum zabezpečení
-    ulohy.ts                procesy ve Správci úloh
-  lib/posts.ts              načtení článků
+    site.ts                 name, descriptions, email, city, country
+    services.ts             services and FAQ
+    pricing.ts              price list
+    references.ts           references
+    home.ts                 welcome window: typical problems, reasons, process
+    wizard.ts               devices and symptoms for the wizard
+    security.ts             questions for the Security Center
+    processes.ts            processes in the Task Manager
+  lib/posts.ts              loads the articles
   pages/
-    index.astro             plocha a všechna okna
-    404.astro               modrá obrazovka
-    blog/[slug].astro       samostatná stránka článku
-    sitemap.xml.ts          generovaná sitemapa
-    robots.txt.ts           generovaný robots.txt
-    llms.txt.ts             generovaný llms.txt
-  scripts/desktop.js        chování plochy, průvodce, příkazový řádek, zvuk
-  styles/xp.css             veškerý vzhled
+    index.astro             the desktop and all the windows
+    404.astro               blue screen
+    blog/[slug].astro       standalone article page
+    sitemap.xml.ts          generated sitemap
+    robots.txt.ts           generated robots.txt
+    llms.txt.ts             generated llms.txt
+  scripts/desktop.js        desktop behaviour, wizard, command prompt, sound
+  styles/xp.css             all the styling
 public/                     favicon.svg, og.png
 ```
 
-## Úprava obsahu
+## Editing the content
 
-Texty žijí hlavně v `src/data`. Úpravou polí se změní obsah oken, nikde není potřeba sahat do HTML.
+The texts live mostly in `src/data`. Editing the fields changes the content of the windows, there is no need to touch the HTML.
 
-- **Základní údaje:** `site.ts` (název, popisy pro vyhledávače, kontaktní e-mail, město). Z e-mailu se skládá odkaz `mailto:` i formulář v okně Kontakt.
-- **Úvodní okno:** nadpis a odstavce jsou přímo v okně `vitejte` v `src/pages/index.astro`. Seznam „Znáte to?“ je v `home.ts`.
-- **Služby a dotazy:** `services.ts`. Ikona služby je klíč, jehož emoji je v objektu `emoji` v `index.astro`.
-- **Ceník:** `cenik.ts` (přehled, skupiny s řádky `[název, cena]` a důležité informace).
-- **Reference:** `references.ts`, každá se skupinou `client`, `tool` nebo `demo`, tagy a popisem.
-- **Blog:** přidej soubor `.md` do `src/content/blog`:
+- **Basics:** `site.ts` (name, search engine descriptions, contact email, city, country). The email is used for the `mailto:` link and for the form in the Contact window.
+- **Welcome window:** the heading and paragraphs are directly in the `welcome` window in `src/pages/index.astro`. The "Sound familiar?" list is in `home.ts`.
+- **Services and FAQ:** `services.ts`. A service icon is a key whose emoji is in the `emoji` object in `index.astro`.
+- **Pricing:** `pricing.ts` (an overview, groups with `[name, price]` rows and important notes). The prices and the currency are sample values.
+- **References:** `references.ts`, each with a `client`, `tool` or `demo` group, tags and a description.
+- **Blog:** add a `.md` file to `src/content/blog`:
 
   ```md
   ---
-  title: 'Název článku'
-  description: 'Krátký popis'
+  title: 'Article title'
+  description: 'Short description'
   date: 2026-01-01
   tags:
-    - Poradna
+    - Advice
   draft: false
   ---
   ```
 
-  Odkazy na okna píšeš jako `[Kontakt](/kontakt/)` nebo `[článek](/blog/slug-clanku/)`.
-- **Průvodce:** v `pruvodce.ts` přidej zařízení (`id`, `icon`, `title`, volitelný `post`) a jeho příznaky (`text`, `causes`, `tip`, volitelný `post` se slugem článku).
-- **Centrum zabezpečení:** `zabezpeceni.ts`.
-- **Správce úloh:** `ulohy.ts` (`name`, `cpu`, `mem`, `desc`, `msg`).
-- **Příkazy v konzoli:** objekty `cmdWindows` a `cmdCommands` v `src/scripts/desktop.js`.
+  Link to windows as `[Contact](/contact/)` or `[article](/blog/article-slug/)`.
+- **Wizard:** in `wizard.ts` add a device (`id`, `icon`, `title`, optional `post`) and its symptoms (`text`, `causes`, `tip`, optional `post` with an article slug).
+- **Security Center:** `security.ts`.
+- **Task Manager:** `processes.ts` (`name`, `cpu`, `mem`, `desc`, `msg`).
+- **Console commands:** the `cmdWindows` and `cmdCommands` objects in `src/scripts/desktop.js`.
 
-### Nové okno
+### A new window
 
-V `src/pages/index.astro` přidej:
+In `src/pages/index.astro` add:
 
 ```astro
-<Window id="moje-okno" title="Název" icon="📄" w={480} h={360} x={200} y={60}>
-  Obsah okna
+<Window id="my-window" title="Title" icon="📄" w={480} h={360} x={200} y={60}>
+  Window content
 </Window>
 ```
 
-a řádek do pole `apps`, aby k němu vznikla ikona na ploše i položka ve Start menu:
+and a row in the `apps` array so it gets a desktop icon and a Start menu entry:
 
 ```js
-['moje-okno', '📄', 'Název'],
+['my-window', '📄', 'Title'],
 ```
 
-Okno otevře kterékoli tlačítko nebo odkaz s atributem `data-open="moje-okno"`.
+Any button or link with the attribute `data-open="my-window"` opens the window.
+
+### Other languages
+
+All the text lives in `src/data`, `src/content/blog`, `src/pages` and `src/scripts/desktop.js`. When translating, also change `lang` in the `<html>` tags, `og:locale` in `src/components/Seo.astro`, `inLanguage` in the JSON-LD and the locale passed to `toLocaleDateString` / `toLocaleTimeString`. The sharing image `public/og.png` contains text as well.
 
 ## SEO
 
-- V `<head>` každé stránky je titulek, popis, canonical, robots, Open Graph, Twitter Card a strukturovaná data JSON-LD (`ProfessionalService`, `WebSite` a `FAQPage` na hlavní stránce, `BlogPosting` a `BreadcrumbList` u článků). Zajišťuje to komponenta `src/components/Seo.astro`.
-- Každý článek má kromě okna na ploše i vlastní stránku `/blog/slug/`, kterou umí indexovat vyhledávače.
-- Při buildu se generují `sitemap.xml`, `robots.txt` a `llms.txt` (soubory `src/pages/*.ts`). Seznam článků se do nich doplní sám.
-- V `src/data/site.ts` nastav `SITE_URL` na ostrou doménu, jinak budou canonical odkazy a sitemap mířit na ukázkovou adresu.
-- Sdílecí obrázek je `public/og.png` (1200×630), nahraď ho vlastním.
+- The `<head>` of every page has the title, description, canonical, robots, Open Graph, Twitter Card and JSON-LD structured data (`ProfessionalService`, `WebSite` and `FAQPage` on the home page, `BlogPosting` and `BreadcrumbList` for articles). This is handled by the `src/components/Seo.astro` component.
+- Besides its window on the desktop, every article has its own page at `/blog/slug/` that search engines can index.
+- `sitemap.xml`, `robots.txt` and `llms.txt` are generated at build time (the `src/pages/*.ts` files). The list of articles is filled in automatically.
+- In `src/data/site.ts` set `SITE_URL` to your live domain, otherwise canonical links and the sitemap will point to the sample address.
+- The sharing image is `public/og.png` (1200×630), replace it with your own.
 
-## Nasazení
+## Deployment
 
-Výstup je statický web, nasadí se na jakýkoli static hosting (Netlify, Cloudflare Pages, vlastní server). Na vlastní doméně bez podadresáře funguje bez úprav. Pro nasazení do podadresáře (třeba GitHub Pages s adresou `uzivatel.github.io/repo`) je potřeba nastavit `base` v `astro.config.mjs` a upravit absolutní odkazy (`/favicon.svg`, `/` na stránce 404).
+The output is a static site and can be deployed to any static hosting (Vercel, Netlify, Cloudflare Pages, your own server). It works without changes on your own domain without a subpath. To deploy into a subpath (for example GitHub Pages at `user.github.io/repo`) you need to set `base` in `astro.config.mjs` and adjust the absolute links (`/favicon.svg`, `/` on the 404 page).
 
-Na hostingu nastav `404.html` jako chybovou stránku.
+Set `404.html` as the error page on your hosting.
 
-## Kontaktní formulář
+## Contact form
 
-Formulář nemá backend. Po odeslání otevře e-mailového klienta s předvyplněnou zprávou na adresu z `site.ts`. Pokud chceš odesílání přímo z webu, napoj ho na vlastní službu.
+The form has no backend. After submitting, it opens the email client with a pre-filled message to the address from `site.ts`. If you want to send directly from the site, connect it to your own service.
 
-## Použití jako šablona na GitHubu
+## Using it as a GitHub template
 
-V repozitáři otevři Settings, v části General zaškrtni „Template repository“. Pak půjde tlačítkem „Use this template“ vytvořit nový repozitář. Před zveřejněním nahraď ukázkový obsah svým (viz výše).
+In your repository open Settings, and in the General section tick "Template repository". Then the "Use this template" button will let you create a new repository. Replace the sample content with your own before publishing (see above).
 
-## Autor
+## Author
 
-Vytvořil Lukáš z [OpravWeb](https://opravweb.cz), e-mail [info@opravweb.cz](mailto:info@opravweb.cz).
+Created by Lukáš from [OpravWeb](https://opravweb.cz), email [info@opravweb.cz](mailto:info@opravweb.cz).
 
-## Licence
+## License
 
-Šablona je volně ke stažení a k jakékoli úpravě i dalšímu použití, včetně komerčního, bez povinnosti odkazu. Licence MIT, viz soubor [LICENSE](LICENSE).
+The template is free to download and to modify and reuse in any way, including commercially, with no obligation to credit. MIT License, see the [LICENSE](LICENSE) file.

@@ -1,18 +1,20 @@
-export const SITE_NAME = 'IT Pomoc';
-export const SITE_TITLE = 'IT Pomoc - servis, sítě a servery';
+export const SITE_NAME = 'IT Help';
+export const SITE_TITLE = 'IT Help - repairs, networks and servers';
 export const SITE_URL = 'https://example.com';
 export const SITE_DESCRIPTION =
-  'IT pomoc doma i ve firmě: počítače, tiskárny, sítě, servery a NAS, zálohování, e-maily a automatizace. Cena předem. Osobně ve vašem městě, na dálku kdekoliv.';
-export const CITY = 'Vaše město';
+  'IT help at home and at work: computers, printers, networks, servers and NAS, backups, email and automation. Price agreed upfront. On site in your city, remotely anywhere.';
+export const CITY = 'Your City';
+export const COUNTRY = 'Your Country';
+export const COUNTRY_CODE = 'US';
 export const CONTACT_EMAIL = 'info@example.com';
-export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Poptávka z webu IT Pomoc')}`;
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Enquiry from the IT Help website')}`;
 export const SERVICES_DESCRIPTION =
-  'Počítače a IT servis, sítě, servery a NAS, zabezpečení a zálohování, domény a e-maily, automatizace a technická výpomoc.';
+  'Computers and IT repair, networks, servers and NAS, security and backups, domains and email, automation and technical help.';
 export const REFERENCES_DESCRIPTION =
-  'Technická řešení, vlastní nástroje a spolupráce z praxe. Jména klientů nezveřejňuji.';
+  'Technical solutions, custom tools and work from practice. Client names are not published.';
 export const BLOG_DESCRIPTION =
-  'Praktické rady k počítačům, tiskárnám, sítím, zálohování a domácímu cloudu, bez zbytečného žargonu.';
-export const TAGS_DESCRIPTION = 'Články seskupené podle témat';
+  'Practical advice on computers, printers, networks, backups and home cloud, without unnecessary jargon.';
+export const TAGS_DESCRIPTION = 'Articles grouped by topic';
 export const CONTACT_DESCRIPTION =
-  'Napište mi, co nefunguje nebo co chcete nastavit. Ozvu se s konkrétním postupem a cenou ještě předtím, než se začne cokoli dělat.';
-export const AUTHOR_NAME = 'IT Pomoc';
+  'Tell me what is not working or what you want set up. I will get back to you with a concrete plan and a price before anything gets done.';
+export const AUTHOR_NAME = 'IT Help';

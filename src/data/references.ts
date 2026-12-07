@@ -18,20 +18,20 @@ const ref = (group: ReferenceGroup, name: string, category: string, description:
 });
 
 export const REFERENCES: Reference[] = [
-  ref('client', 'Firemní IT infrastruktura', 'Technická správa a podpora', 'Technická podpora firemního prostředí, řešení provozních problémů, konfigurace zařízení, správa uživatelských účtů a každodenní údržba IT infrastruktury.', ['IT Support', 'Windows', 'Networking']),
-  ref('client', 'Serverové prostředí', 'Správa serverů a služeb', 'Instalace, konfigurace a údržba serverového prostředí. Správa běžících služeb, uživatelských oprávnění, úložiště a řešení provozních problémů.', ['Linux', 'Windows Server', 'SSH']),
-  ref('tool', 'Automatizace rutinních úloh', 'Skriptování a automatizace', 'Vlastní skripty pro automatizaci opakovaných činností. Zpracování souborů, údržba systémů, hromadné operace a plánované úlohy bez zbytečné manuální práce.', ['PowerShell', 'Bash', 'Python', 'Cron']),
-  ref('tool', 'Docker prostředí', 'Kontejnerizace aplikací', 'Příprava a správa kontejnerizovaných služeb. Konfigurace Docker Compose, síťové komunikace, persistentních úložišť a aktualizací.', ['Docker', 'Docker Compose', 'Linux']),
-  ref('demo', 'Zabezpečení serveru', 'Hardening a systémová bezpečnost', 'Ukázka zabezpečení linuxového serveru. Omezení vzdáleného přístupu, konfigurace firewallu, správná oprávnění a pravidelná aktualizace systému.', ['Linux', 'SSH', 'Firewall', 'Security']),
-  ref('demo', 'Obnova dostupnosti služeb', 'Diagnostika výpadků', 'Postup při řešení nedostupných služeb. Kontrola síťové komunikace, DNS, SSL certifikátů, webserveru a aplikačních logů.', ['Troubleshooting', 'DNS', 'HTTPS', 'Apache']),
+  ref('client', 'Company IT infrastructure', 'Technical administration and support', 'Technical support for a company environment, solving operational problems, device configuration, user account management and day-to-day maintenance of IT infrastructure.', ['IT Support', 'Windows', 'Networking']),
+  ref('client', 'Server environment', 'Server and service administration', 'Installation, configuration and maintenance of a server environment. Administration of running services, user permissions and storage, and solving operational problems.', ['Linux', 'Windows Server', 'SSH']),
+  ref('tool', 'Routine task automation', 'Scripting and automation', 'Custom scripts that automate repeated activities. File processing, system maintenance, bulk operations and scheduled jobs without unnecessary manual work.', ['PowerShell', 'Bash', 'Python', 'Cron']),
+  ref('tool', 'Docker environment', 'Application containerisation', 'Preparing and managing containerised services. Configuring Docker Compose, network communication, persistent storage and updates.', ['Docker', 'Docker Compose', 'Linux']),
+  ref('demo', 'Server hardening', 'Hardening and system security', 'A demonstration of securing a Linux server. Restricting remote access, firewall configuration, correct permissions and regular system updates.', ['Linux', 'SSH', 'Firewall', 'Security']),
+  ref('demo', 'Restoring service availability', 'Outage diagnostics', 'A procedure for solving unavailable services. Checking network communication, DNS, SSL certificates, the web server and application logs.', ['Troubleshooting', 'DNS', 'HTTPS', 'Apache']),
 ];
 
 export const REFERENCE_GROUPS: { id: ReferenceGroup; title: string; note?: string }[] = [
   {
     id: 'client',
-    title: 'Realizace a spolupráce',
-    note: 'Technická pomoc, správa infrastruktury a řešení IT problémů pro jednotlivce i firmy. Jména klientů nezveřejňuji. Technická řešení ale ukázat můžu.',
+    title: 'Projects and cooperation',
+    note: 'Technical help, infrastructure administration and solving IT problems for individuals and companies. I do not publish client names, but I can show the technical solutions.',
   },
-  { id: 'tool', title: 'Vlastní nástroje a projekty', note: 'Aplikace, automatizace a nástroje vzniklé z praktických potřeb.' },
-  { id: 'demo', title: 'Technická řešení', note: 'Ukázky konkrétních postupů, konfigurací a technických problémů, které lze řešit.' },
+  { id: 'tool', title: 'Own tools and projects', note: 'Applications, automation and tools that came out of practical needs.' },
+  { id: 'demo', title: 'Technical solutions', note: 'Examples of specific procedures, configurations and technical problems that can be solved.' },
 ];

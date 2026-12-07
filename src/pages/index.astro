@@ -4,20 +4,20 @@ import '../styles/xp.css';
 import { SERVICES, FAQS } from '../data/services';
 import { REFERENCES, REFERENCE_GROUPS } from '../data/references';
 import { reasons, steps, typicalJobs } from '../data/home';
-import { prehled, cenik, dulezite } from '../data/cenik';
-import { zarizeni } from '../data/pruvodce';
-import { zabezpeceni } from '../data/zabezpeceni';
-import { ulohy } from '../data/ulohy';
-import { SITE_NAME, SITE_URL, SITE_TITLE, SITE_DESCRIPTION, CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_DESCRIPTION, CITY } from '../data/site';
+import { overview, pricing, notes } from '../data/pricing';
+import { devices } from '../data/wizard';
+import { securityChecks } from '../data/security';
+import { processes } from '../data/processes';
+import { SITE_NAME, SITE_URL, SITE_TITLE, SITE_DESCRIPTION, CONTACT_EMAIL, CONTACT_MAILTO, CONTACT_DESCRIPTION, CITY, COUNTRY, COUNTRY_CODE } from '../data/site';
 import Seo from '../components/Seo.astro';
 import { posts } from '../lib/posts';
 
 const emoji = { 'device-desktop': '🖥️', wifi: '📶', server: '🗄️', shield: '🛡️', mail: '✉️', settings: '⚙️' };
-const day = (d) => new Date(d).toLocaleDateString('cs-CZ');
+const day = (d) => new Date(d).toLocaleDateString('en-US');
 const whatToSend = [
-  'Jaké zařízení řešíte (počítač, tiskárna, NAS, síť) a jaký má typ nebo model',
-  'Co přesně nefunguje a od kdy, ideálně s chybovou hláškou nebo fotkou obrazovky',
-  'Kdy se vám to hodí a jestli jde o osobní návštěvu, nebo pomoc na dálku',
+  'Which device you are dealing with (computer, printer, NAS, network) and its type or model',
+  'What exactly is not working and since when, ideally with the error message or a screenshot',
+  'When it suits you and whether you want a visit in person or remote help',
 ];
 const siteUrl = new URL('/', SITE_URL).href;
 const jsonLd = [
@@ -29,15 +29,15 @@ const jsonLd = [
     url: siteUrl,
     description: SITE_DESCRIPTION,
     email: CONTACT_EMAIL,
-    inLanguage: 'cs',
-    address: { '@type': 'PostalAddress', addressLocality: CITY, addressCountry: 'CZ' },
+    inLanguage: 'en',
+    address: { '@type': 'PostalAddress', addressLocality: CITY, addressCountry: COUNTRY_CODE },
     areaServed: [
       { '@type': 'City', name: CITY },
-      { '@type': 'Country', name: 'Česko' },
+      { '@type': 'Country', name: COUNTRY },
     ],
     knowsAbout: SERVICES.map((s) => s.title),
   },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: siteUrl, inLanguage: 'cs' },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: siteUrl, inLanguage: 'en' },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -49,61 +49,61 @@ const jsonLd = [
   },
 ];
 const apps = [
-  ['vitejte', '👋', 'Vítejte'],
-  ['pruvodce', '🧭', 'Co se stalo?'],
-  ['zabezpeceni', '🛡️', 'Zabezpečení'],
-  ['sluzby', '🛠️', 'Služby'],
-  ['cenik', '💰', 'Ceník'],
-  ['reference', '📁', 'Reference'],
+  ['welcome', '👋', 'Welcome'],
+  ['wizard', '🧭', 'What happened?'],
+  ['security', '🛡️', 'Security'],
+  ['services', '🛠️', 'Services'],
+  ['pricing', '💰', 'Pricing'],
+  ['references', '📁', 'References'],
   ['blog', '📰', 'Blog'],
-  ['faq', '❓', 'Dotazy'],
-  ['o-mne', '👤', 'O mně'],
-  ['kontakt', '📞', 'Kontakt'],
-  ['kos', '🗑️', 'Koš'],
+  ['faq', '❓', 'FAQ'],
+  ['about', '👤', 'About me'],
+  ['contact', '📞', 'Contact'],
+  ['recycle-bin', '🗑️', 'Recycle Bin'],
 ];
 ---
 <!doctype html>
-<html lang="cs">
+<html lang="en">
   <head>
     <Seo title={SITE_TITLE} description={SITE_DESCRIPTION} path="/" jsonLd={jsonLd} />
   </head>
   <body>
     <main class="desktop">
       <div class="icons">
-        {apps.filter(([id]) => id !== 'vitejte').map(([id, i, t]) => (
+        {apps.filter(([id]) => id !== 'welcome').map(([id, i, t]) => (
           <button class="icon" data-open={id}><span>{i}</span>{t}</button>
         ))}
       </div>
 
-      <Window id="vitejte" title="Vítejte" icon="👋" w={560} h={500} x={140} y={30}>
-        <h1>IT, které funguje. Doma i ve firmě.</h1>
-        <p>Opravuji počítače a tiskárny. Nastavuji domácí i firemní sítě, servery a NAS. Pomáhám s vývojem webů, automatizací úkonů i technickými problémy, na které ostatní nemají čas nebo chuť.</p>
-        <p>Od zapomenutého hesla k Wi-Fi až po vlastní cloudové úložiště.</p>
-        <p><b>Osobně:</b> {CITY} a okolí. <b>Vzdáleně:</b> Kdekoliv.<br />Poctivě a spolehlivě.</p>
+      <Window id="welcome" title="Welcome" icon="👋" w={560} h={500} x={140} y={30}>
+        <h1>IT that works. At home and at work.</h1>
+        <p>I repair computers and printers. I set up home and business networks, servers and NAS. I help with web development, task automation and technical problems that others do not have the time or appetite for.</p>
+        <p>From a forgotten Wi-Fi password to your own cloud storage.</p>
+        <p><b>On site:</b> {CITY} and surroundings. <b>Remotely:</b> Anywhere.<br />Honest and reliable.</p>
         <p class="row">
-          <a class="xp-btn" href={CONTACT_MAILTO}>Domluvit pomoc</a>
-          <button class="xp-btn" data-open="pruvodce">Co se stalo?</button>
-          <button class="xp-btn" data-open="sluzby">Prohlédnout služby</button>
+          <a class="xp-btn" href={CONTACT_MAILTO}>Book help</a>
+          <button class="xp-btn" data-open="wizard">What happened?</button>
+          <button class="xp-btn" data-open="services">Browse services</button>
         </p>
         <fieldset>
-          <legend>Znáte to?</legend>
+          <legend>Sound familiar?</legend>
           <ul class="plain">
             {typicalJobs.map((j) => <li>✔ {j}</li>)}
           </ul>
         </fieldset>
       </Window>
 
-      <Window id="pruvodce" title="Průvodce – Co se stalo?" icon="🧭" w={560} h={470} x={170} y={30}>
+      <Window id="wizard" title="Wizard – What happened?" icon="🧭" w={560} h={470} x={170} y={30}>
         <div class="wiz" data-wizard>
           <div class="wiz-head"><b data-wiz-title></b><span data-wiz-sub></span></div>
           <div class="wiz-body">
             <section data-step>
               <div class="tiles">
-                {zarizeni.map((d) => <button class="tile" data-device={d.id}><span>{d.icon}</span>{d.title}</button>)}
+                {devices.map((d) => <button class="tile" data-device={d.id}><span>{d.icon}</span>{d.title}</button>)}
               </div>
             </section>
             <section data-step hidden>
-              {zarizeni.map((d) => (
+              {devices.map((d) => (
                 <div data-symptoms={d.id} hidden>
                   {d.symptoms.map((x) => <label class="chk"><input type="checkbox" value={x.id} />{x.text}</label>)}
                 </div>
@@ -111,51 +111,51 @@ const apps = [
             </section>
             <section data-step hidden><div data-result></div></section>
             <div class="defrag" data-defrag hidden>
-              <p data-defrag-label>Analyzuji zařízení…</p>
+              <p data-defrag-label>Analysing the device…</p>
               <div class="blocks" data-blocks></div>
               <div class="bar"><i data-bar></i></div>
             </div>
           </div>
           <div class="wiz-foot">
-            <button class="xp-btn" data-back>&lt; Zpět</button>
-            <button class="xp-btn" data-next>Další &gt;</button>
-            <button class="xp-btn" data-cancel>Zrušit</button>
+            <button class="xp-btn" data-back>&lt; Back</button>
+            <button class="xp-btn" data-next>Next &gt;</button>
+            <button class="xp-btn" data-cancel>Cancel</button>
           </div>
-          <script is:inline type="application/json" id="pruvodce-data" set:html={JSON.stringify({ devices: zarizeni, posts: Object.fromEntries(posts.map((p) => [p.slug, p.title])), mail: CONTACT_EMAIL })}></script>
+          <script is:inline type="application/json" id="wizard-data" set:html={JSON.stringify({ devices, posts: Object.fromEntries(posts.map((p) => [p.slug, p.title])), mail: CONTACT_EMAIL })}></script>
         </div>
       </Window>
 
-      <Window id="zabezpeceni" title="Centrum zabezpečení" icon="🛡️" w={560} h={480} x={190} y={40}>
-        <div class="sc-head"><b>Centrum zabezpečení</b><span>Zkontrolujte, jak je na tom vaše IT. Odpovědi se nikam neodesílají.</span></div>
+      <Window id="security" title="Security Center" icon="🛡️" w={560} h={480} x={190} y={40}>
+        <div class="sc-head"><b>Security Center</b><span>Check how your IT is doing. Your answers are not sent anywhere.</span></div>
         <div data-sc>
           <div class="sc-sum" data-sum></div>
           <ul class="plain">
-            {zabezpeceni.map((i) => (
+            {securityChecks.map((i) => (
               <li class="sc-row" data-row>
-                <div class="sc-top"><span>🛡️</span><b>{i.title}</b><span class="pill" data-pill>Neurčeno</span></div>
+                <div class="sc-top"><span>🛡️</span><b>{i.title}</b><span class="pill" data-pill>Not set</span></div>
                 <p>{i.question}</p>
                 <div>
-                  <label><input type="radio" name={`sc-${i.id}`} value="1" /> Ano</label>
-                  <label><input type="radio" name={`sc-${i.id}`} value="0" /> Ne</label>
+                  <label><input type="radio" name={`sc-${i.id}`} value="1" /> Yes</label>
+                  <label><input type="radio" name={`sc-${i.id}`} value="0" /> No</label>
                 </div>
                 <div class="sc-tip" hidden data-tip>
                   <p>{i.tip}</p>
-                  {i.post && <button class="link" data-open={`post-${i.post}`}>Přečíst: {posts.find((p) => p.slug === i.post)?.title}</button>}
+                  {i.post && <button class="link" data-open={`post-${i.post}`}>Read: {posts.find((p) => p.slug === i.post)?.title}</button>}
                 </div>
               </li>
             ))}
           </ul>
-          <p class="row"><button class="xp-btn" data-open="kontakt">Projít to společně</button></p>
+          <p class="row"><button class="xp-btn" data-open="contact">Go through it together</button></p>
         </div>
       </Window>
 
-      <Window id="ulohy" title="Správce úloh Windows" icon="📊" w={580} h={400} x={210} y={60}>
+      <Window id="taskmgr" title="Windows Task Manager" icon="📊" w={580} h={400} x={210} y={60}>
         <div class="tm">
           <div class="tm-list">
             <table class="tbl tm-tbl">
-              <thead><tr><th>Název procesu</th><th>CPU</th><th>Paměť</th><th>Popis</th></tr></thead>
+              <thead><tr><th>Image Name</th><th>CPU</th><th>Memory</th><th>Description</th></tr></thead>
               <tbody>
-                {ulohy.map((u) => (
+                {processes.map((u) => (
                   <tr data-proc data-msg={u.msg} data-cpu={u.cpu}>
                     <td>{u.name}</td><td data-cpu-cell>{String(u.cpu).padStart(2, '0')}</td><td>{u.mem}</td><td>{u.desc}</td>
                   </tr>
@@ -163,19 +163,19 @@ const apps = [
               </tbody>
             </table>
           </div>
-          <p class="tm-msg" data-tm-msg>Vyberte proces ze seznamu.</p>
-          <div class="tm-foot"><span data-tm-stat></span><button class="xp-btn" data-tm-kill disabled>Ukončit proces</button></div>
+          <p class="tm-msg" data-tm-msg>Select a process from the list.</p>
+          <div class="tm-foot"><span data-tm-stat></span><button class="xp-btn" data-tm-kill disabled>End Process</button></div>
         </div>
       </Window>
 
       <Window id="cmd" title="C:\WINDOWS\system32\cmd.exe" icon="⬛" w={580} h={360} x={240} y={70}>
         <div class="cmd" data-cmd>
           <div class="cmd-out" data-cmd-out></div>
-          <label class="cmd-line"><span>C:\Users\Zakaznik&gt;</span><input data-cmd-in autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Příkaz" /></label>
+          <label class="cmd-line"><span>C:\Users\Customer&gt;</span><input data-cmd-in autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command" /></label>
         </div>
       </Window>
 
-      <Window id="sluzby" title="Služby – Průzkumník" icon="🛠️" w={580} h={460} x={190} y={50}>
+      <Window id="services" title="Services – Explorer" icon="🛠️" w={580} h={460} x={190} y={50}>
         <ul class="svc">
           {SERVICES.map((s) => (
             <li>
@@ -189,23 +189,23 @@ const apps = [
         </ul>
       </Window>
 
-      <Window id="cenik" title="Ceník.xls" icon="💰" w={600} h={480} x={210} y={40}>
-        <p>Úvodní posouzení problému je nezávazné a zdarma. Placená práce začíná až po odsouhlasení rozsahu a ceny.</p>
+      <Window id="pricing" title="Pricing.xls" icon="💰" w={600} h={480} x={210} y={40}>
+        <p>The initial assessment of the problem is non-binding and free. Paid work starts only after you approve the scope and the price.</p>
         <fieldset>
-          <legend>Rychlý přehled</legend>
+          <legend>Quick overview</legend>
           <table class="tbl">
             <tbody>
-              {prehled.map(([n, d, p]) => (
+              {overview.map(([n, d, p]) => (
                 <tr><td><b>{n}</b><br /><span class="note">{d}</span></td><td>{p}</td></tr>
               ))}
             </tbody>
           </table>
         </fieldset>
-        {cenik.map((g) => (
+        {pricing.map((g) => (
           <fieldset>
             <legend>{g.title}</legend>
             <table class="tbl">
-              <thead><tr><th>Služba</th><th>Orientační cena</th></tr></thead>
+              <thead><tr><th>Service</th><th>Indicative price</th></tr></thead>
               <tbody>
                 {g.rows.map(([n, p]) => (
                   <tr><td>{n}</td><td>{p}</td></tr>
@@ -215,12 +215,12 @@ const apps = [
           </fieldset>
         ))}
         <fieldset>
-          <legend>Důležité informace</legend>
-          <ul class="plain">{dulezite.map((d) => <li>• {d}</li>)}</ul>
+          <legend>Important information</legend>
+          <ul class="plain">{notes.map((d) => <li>• {d}</li>)}</ul>
         </fieldset>
       </Window>
 
-      <Window id="reference" title="Reference" icon="📁" w={560} h={440} x={220} y={40}>
+      <Window id="references" title="References" icon="📁" w={560} h={440} x={220} y={40}>
         {REFERENCE_GROUPS.map((g) => (
           <fieldset>
             <legend>{g.title}</legend>
@@ -239,7 +239,7 @@ const apps = [
         ))}
       </Window>
 
-      <Window id="blog" title="Blog – Průzkumník" icon="📰" w={520} h={420} x={160} y={60}>
+      <Window id="blog" title="Blog – Explorer" icon="📰" w={520} h={420} x={160} y={60}>
         <ul class="svc">
           {posts.map((p) => (
             <li>
@@ -262,7 +262,7 @@ const apps = [
         </Window>
       ))}
 
-      <Window id="faq" title="Časté dotazy" icon="❓" w={540} h={420} x={200} y={50}>
+      <Window id="faq" title="Frequently Asked Questions" icon="❓" w={540} h={420} x={200} y={50}>
         {FAQS.map((f) => (
           <details>
             <summary>{f.question}</summary>
@@ -271,49 +271,49 @@ const apps = [
         ))}
       </Window>
 
-      <Window id="o-mne" title="O mně" icon="👤" w={560} h={440} x={170} y={40}>
+      <Window id="about" title="About me" icon="👤" w={560} h={440} x={170} y={40}>
         <ul class="svc">
           {reasons.map((r) => <li><div><b>{r.title}</b><br />{r.text}</div></li>)}
         </ul>
         <fieldset>
-          <legend>Jak to probíhá</legend>
+          <legend>How it works</legend>
           <ol class="plain">
             {steps.map((s) => <li><b>{s.title}.</b> {s.description}</li>)}
           </ol>
         </fieldset>
       </Window>
 
-      <Window id="kontakt" title="Nová zpráva" icon="📞" w={440} h={500} x={260} y={30}>
+      <Window id="contact" title="New Message" icon="📞" w={440} h={500} x={260} y={30}>
         <p>{CONTACT_DESCRIPTION}</p>
         <form data-mail={CONTACT_EMAIL}>
-          <label>Jméno<input name="name" required /></label>
-          <label>Telefon<input name="phone" type="tel" /></label>
-          <label>Co se děje?<textarea name="msg" rows="5" required></textarea></label>
-          <p class="row"><button class="xp-btn" type="submit">Odeslat</button></p>
+          <label>Name<input name="name" required /></label>
+          <label>Phone<input name="phone" type="tel" /></label>
+          <label>What is going on?<textarea name="msg" rows="5" required></textarea></label>
+          <p class="row"><button class="xp-btn" type="submit">Send</button></p>
         </form>
-        <p>Nebo rovnou: <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a></p>
+        <p>Or directly: <a href={CONTACT_MAILTO}>{CONTACT_EMAIL}</a></p>
         <fieldset>
-          <legend>Stačí tři věci</legend>
+          <legend>Just three things</legend>
           <ul class="plain">{whatToSend.map((w) => <li>✔ {w}</li>)}</ul>
         </fieldset>
       </Window>
 
-      <Window id="kos" title="Koš" icon="🗑️" w={360} h={230} x={190} y={110}>
-        <p>Koš je prázdný. Soubory, které jste nezálohovali, už tu bohužel nejsou.</p>
-        <p class="row"><button class="xp-btn" data-open="blog">Přečíst o zálohování</button></p>
+      <Window id="recycle-bin" title="Recycle Bin" icon="🗑️" w={360} h={230} x={190} y={110}>
+        <p>The Recycle Bin is empty. Files you did not back up are, sadly, no longer here.</p>
+        <p class="row"><button class="xp-btn" data-open="blog">Read about backups</button></p>
       </Window>
     </main>
 
-    <nav class="menu" aria-label="Nabídka Start">
-      <header><span>🧑‍💻</span>Zákazník</header>
+    <nav class="menu" aria-label="Start menu">
+      <header><span>🧑‍💻</span>Customer</header>
       <ul>
         {apps.map(([id, i, t]) => (
           <li><button data-open={id}><span>{i}</span>{t}</button></li>
         ))}
-        <li><button data-open="cmd"><span>⬛</span>Příkazový řádek</button></li>
-        <li><button data-open="ulohy"><span>📊</span>Správce úloh</button></li>
+        <li><button data-open="cmd"><span>⬛</span>Command Prompt</button></li>
+        <li><button data-open="taskmgr"><span>📊</span>Task Manager</button></li>
       </ul>
-      <footer><button data-off>🔌 Vypnout počítač</button></footer>
+      <footer><button data-off>🔌 Turn Off Computer</button></footer>
     </nav>
 
     <footer class="taskbar">
@@ -322,7 +322,7 @@ const apps = [
       <div class="tray"><span>🛡️</span><span class="clock"></span></div>
     </footer>
 
-    <div class="off"><p>Počítač je vypnutý.<br /><small>Klikněte pro spuštění.</small></p></div>
+    <div class="off"><p>The computer is turned off.<br /><small>Click to start.</small></p></div>
 
     <script>
       import '../scripts/desktop.js';

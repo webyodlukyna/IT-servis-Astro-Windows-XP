@@ -136,13 +136,13 @@ off.addEventListener('click', () => off.classList.remove('on'));
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
-  const subject = encodeURIComponent(`Poptávka z webu IT Pomoc: ${f.get('name')}`);
-  const body = encodeURIComponent(`${f.get('msg')}\n\nTelefon: ${f.get('phone')}`);
+  const subject = encodeURIComponent(`Enquiry from the IT Help website: ${f.get('name')}`);
+  const body = encodeURIComponent(`${f.get('msg')}\n\nPhone: ${f.get('phone')}`);
   location.href = `mailto:${e.target.dataset.mail}?subject=${subject}&body=${body}`;
 });
 
 const tick = () => {
-  clock.textContent = new Date().toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
+  clock.textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 };
 tick();
 setInterval(tick, 10000);
@@ -158,22 +158,22 @@ const scRefresh = () => {
     const v = $('input:checked', r)?.value;
     const pill = $('[data-pill]', r);
     pill.className = `pill${v === undefined ? '' : v === '1' ? ' ok' : ' bad'}`;
-    pill.textContent = v === undefined ? 'Neurčeno' : v === '1' ? 'V pořádku' : 'Pozor';
+    pill.textContent = v === undefined ? 'Not set' : v === '1' ? 'OK' : 'Attention';
     $('[data-tip]', r).hidden = v !== '0';
     if (v !== undefined) answered += 1;
     if (v === '1') yes += 1;
   });
   const total = scRows.length;
   let level = '';
-  let text = `Zodpovězeno ${answered} z ${total}.`;
+  let text = `Answered ${answered} of ${total}.`;
   if (answered === total) {
     level = yes === total ? ' ok' : yes >= 3 ? ' warn' : ' bad';
     text =
       yes === total
-        ? `Vypadá to dobře. Všech ${total} oblastí máte v pořádku.`
+        ? `Looks good. All ${total} areas are in order.`
         : yes >= 3
-          ? `V pořádku ${yes} z ${total}. Pár věcí stojí za zlepšení.`
-          : `V pořádku ${yes} z ${total}. Doporučujeme se na to podívat.`;
+          ? `${yes} of ${total} are in order. A few things are worth improving.`
+          : `${yes} of ${total} are in order. We recommend taking a look.`;
   }
   scSum.className = `sc-sum${level}`;
   scSum.textContent = text;
@@ -182,7 +182,7 @@ const scRefresh = () => {
 sc.addEventListener('change', scRefresh);
 scRefresh();
 
-const tmWin = document.getElementById('ulohy');
+const tmWin = document.getElementById('taskmgr');
 const tmRows = $$('[data-proc]');
 const tmMsg = $('[data-tm-msg]');
 const tmKill = $('[data-tm-kill]');
@@ -210,34 +210,34 @@ const tmTick = (force) => {
     $('[data-cpu-cell]', r).textContent = String(v).padStart(2, '0');
     total += v;
   });
-  tmStat.textContent = `Procesů: ${tmRows.length}   Využití procesoru: ${Math.min(100, total)} %`;
+  tmStat.textContent = `Processes: ${tmRows.length}   CPU Usage: ${Math.min(100, total)}%`;
 };
 
 setInterval(tmTick, 1500);
 tmTick(true);
 $('.taskbar').addEventListener('contextmenu', (e) => {
   e.preventDefault();
-  open('ulohy');
+  open('taskmgr');
 });
 
 const cmdWin = document.getElementById('cmd');
 const cmdBox = $('[data-cmd]');
 const cmdOut = $('[data-cmd-out]');
 const cmdIn = $('[data-cmd-in]');
-const cmdPrompt = 'C:\\Users\\Zakaznik>';
+const cmdPrompt = 'C:\\Users\\Customer>';
 const cmdHistory = [];
 let cmdPos = 0;
 
 const cmdWindows = {
-  sluzby: 'sluzby',
-  cenik: 'cenik',
-  reference: 'reference',
+  services: 'services',
+  pricing: 'pricing',
+  references: 'references',
   blog: 'blog',
-  dotazy: 'faq',
-  kontakt: 'kontakt',
-  pruvodce: 'pruvodce',
-  zabezpeceni: 'zabezpeceni',
-  ulohy: 'ulohy',
+  faq: 'faq',
+  contact: 'contact',
+  wizard: 'wizard',
+  security: 'security',
+  tasks: 'taskmgr',
 };
 
 const cmdPrint = (text = '') => {
@@ -249,41 +249,41 @@ const cmdPrint = (text = '') => {
 const cmdCommands = {
   help: () => {
     [
-      'Dostupné příkazy:',
+      'Available commands:',
       '',
-      'sluzby, cenik, reference, blog, dotazy, kontakt',
-      '    otevře příslušné okno',
-      'pruvodce, zabezpeceni, ulohy',
-      '    otevře nástroje',
+      'services, pricing, references, blog, faq, contact',
+      '    opens the matching window',
+      'wizard, security, tasks',
+      '    opens the tools',
       'dir, ver, date, time, whoami, echo, ping, cls, exit',
-      '    klasické příkazy',
+      '    classic commands',
     ].forEach(cmdPrint);
   },
   dir: () => {
-    cmdPrint(` Obsah složky ${cmdPrompt.slice(0, -1)}`);
+    cmdPrint(` Directory of ${cmdPrompt.slice(0, -1)}`);
     cmdPrint('');
-    Object.keys(cmdWindows).forEach((name) => cmdPrint(`<SLOŽKA>    ${name}`));
+    Object.keys(cmdWindows).forEach((name) => cmdPrint(`<DIR>        ${name}`));
   },
   cls: () => {
     cmdOut.textContent = '';
   },
-  ver: () => cmdPrint('IT Pomoc [Verze 1.0]'),
-  date: () => cmdPrint(`Aktuální datum: ${new Date().toLocaleDateString('cs-CZ')}`),
-  time: () => cmdPrint(`Aktuální čas: ${new Date().toLocaleTimeString('cs-CZ')}`),
-  whoami: () => cmdPrint('zakaznik\\host'),
+  ver: () => cmdPrint('IT Help [Version 1.0]'),
+  date: () => cmdPrint(`The current date is: ${new Date().toLocaleDateString('en-US')}`),
+  time: () => cmdPrint(`The current time is: ${new Date().toLocaleTimeString('en-US')}`),
+  whoami: () => cmdPrint('customer\\guest'),
   echo: (arg) => cmdPrint(arg),
   ping: (arg) => {
-    if (!arg) return cmdPrint('Použití: ping adresa');
-    cmdPrint(`Odesílání signálu na ${arg} s 32 bajty dat:`);
-    [1, 2, 3, 4].forEach(() => cmdPrint(`Odpověď z ${arg}: bajtů=32 čas<1ms TTL=64`));
-    return cmdPrint('Všechno funguje. Kdyby ne, víte, na koho se obrátit.');
+    if (!arg) return cmdPrint('Usage: ping address');
+    cmdPrint(`Pinging ${arg} with 32 bytes of data:`);
+    [1, 2, 3, 4].forEach(() => cmdPrint(`Reply from ${arg}: bytes=32 time<1ms TTL=64`));
+    return cmdPrint('Everything works. If it does not, you know who to call.');
   },
   format: (arg) => {
-    cmdPrint(/^c:?$/i.test(arg) ? 'Přístup byl odepřen. Máte zálohu? Napište: zaloha' : 'Použití: format jednotka:');
+    cmdPrint(/^c:?$/i.test(arg) ? 'Access denied. Do you have a backup? Type: backup' : 'Usage: format drive:');
   },
-  zaloha: () => {
-    cmdPrint('Zálohu je dobré mít. Otevírám článek o pravidle 3-2-1.');
-    open('post-zalohovani-pravidlo-3-2-1');
+  backup: () => {
+    cmdPrint('A backup is a good thing to have. Opening the article on the 3-2-1 rule.');
+    open('post-backup-3-2-1-rule');
   },
   exit: () => close(cmdWin),
 };
@@ -295,17 +295,17 @@ const cmdRun = (raw) => {
   const [name, ...rest] = line.split(/\s+/);
   const key = name.toLowerCase();
   if (key in cmdWindows) {
-    cmdPrint(`Otevírám: ${key}`);
+    cmdPrint(`Opening: ${key}`);
     open(cmdWindows[key]);
   } else if (Object.hasOwn(cmdCommands, key)) {
     cmdCommands[key](rest.join(' '));
   } else {
-    cmdPrint(`„${name}“ není rozpoznán jako vnitřní nebo vnější příkaz. Napište help.`);
+    cmdPrint(`'${name}' is not recognized as an internal or external command. Type help.`);
   }
 };
 
-cmdPrint('IT Pomoc [Verze 1.0]');
-cmdPrint('Napište help pro seznam příkazů.');
+cmdPrint('IT Help [Version 1.0]');
+cmdPrint('Type help for a list of commands.');
 cmdPrint('');
 
 cmdIn.addEventListener('keydown', (e) => {
@@ -331,7 +331,7 @@ cmdBox.addEventListener('click', () => {
   if (!getSelection().toString()) cmdIn.focus();
 });
 
-const routes = { kontakt: 'kontakt', sluzby: 'sluzby', cenik: 'cenik', reference: 'reference', blog: 'blog' };
+const routes = { contact: 'contact', services: 'services', pricing: 'pricing', references: 'references', blog: 'blog' };
 
 document.addEventListener('click', (e) => {
   const a = e.target.closest('.prose a[href^="/"]');
@@ -368,15 +368,15 @@ document.addEventListener('click', chime, { once: true });
 off.addEventListener('click', chime);
 
 const wiz = $('[data-wizard]');
-const wizData = JSON.parse($('#pruvodce-data').textContent);
+const wizData = JSON.parse($('#wizard-data').textContent);
 const wizSteps = $$('[data-step]', wiz);
 const wizResult = $('[data-result]', wiz);
 const wizBack = $('[data-back]', wiz);
 const wizNext = $('[data-next]', wiz);
 const heads = [
-  ['Co se stalo?', 'Vyberte zařízení, které dělá potíže.'],
-  ['Co přesně se děje?', 'Zaškrtněte všechno, co platí.'],
-  ['Možné příčiny', 'Orientační přehled a další postup.'],
+  ['What happened?', 'Select the device that is giving you trouble.'],
+  ['What exactly is going on?', 'Tick everything that applies.'],
+  ['Possible causes', 'An indicative overview and next steps.'],
 ];
 let step = 0;
 let device = null;
@@ -385,7 +385,7 @@ const chosen = () => $$('[data-symptoms]:not([hidden]) input:checked', wiz).map(
 
 const sync = () => {
   wizBack.disabled = step === 0;
-  wizNext.textContent = step === 2 ? 'Začít znovu' : 'Další >';
+  wizNext.textContent = step === 2 ? 'Start over' : 'Next >';
   wizNext.disabled = (step === 0 && !device) || (step === 1 && !chosen().length);
 };
 
@@ -401,19 +401,19 @@ const build = () => {
   const d = wizData.devices.find((x) => x.id === device);
   const picked = d.symptoms.filter((s) => chosen().includes(s.id));
   const slugs = [...new Set([...picked.map((s) => s.post), d.post])].filter((p) => p && wizData.posts[p]);
-  const subject = encodeURIComponent(`Poptávka z webu IT Pomoc: ${d.title}`);
+  const subject = encodeURIComponent(`Enquiry from the IT Help website: ${d.title}`);
   const body = encodeURIComponent(
-    `Zařízení: ${d.title}\nPotíže:\n${picked.map((s) => `- ${s.text}`).join('\n')}\n\nKdy to začalo a jaká se objevila hláška:\n`,
+    `Device: ${d.title}\nProblems:\n${picked.map((s) => `- ${s.text}`).join('\n')}\n\nWhen it started and what error message appeared:\n`,
   );
   const items = picked
-    .map((s) => `<div class="res"><b>${s.text}</b><p>Často bývá: ${s.causes}</p><p>Zkuste: ${s.tip}</p></div>`)
+    .map((s) => `<div class="res"><b>${s.text}</b><p>Often it is: ${s.causes}</p><p>Try this: ${s.tip}</p></div>`)
     .join('');
   const posts = slugs.length
-    ? `<p>Související články:</p><ul class="plain">${slugs
+    ? `<p>Related articles:</p><ul class="plain">${slugs
         .map((p) => `<li>📄 <button class="link" data-post="${p}">${wizData.posts[p]}</button></li>`)
         .join('')}</ul>`
     : '';
-  wizResult.innerHTML = `${items}${posts}<p class="note">Jde o orientační přehled, ne o diagnózu. Skutečnou příčinu zjistím až u konkrétního zařízení.</p><p><a class="xp-btn" href="mailto:${wizData.mail}?subject=${subject}&body=${body}">Poslat popis e-mailem</a></p>`;
+  wizResult.innerHTML = `${items}${posts}<p class="note">This is an indicative overview, not a diagnosis. I can only find the real cause on the actual device.</p><p><a class="xp-btn" href="mailto:${wizData.mail}?subject=${subject}&body=${body}">Send the description by email</a></p>`;
 };
 
 const defrag = $('[data-defrag]', wiz);
@@ -446,7 +446,7 @@ const analyze = (done) => {
     });
     const pct = Math.round(p * 100);
     dBar.style.width = `${pct}%`;
-    dLabel.textContent = `Analyzuji zařízení… ${pct} %`;
+    dLabel.textContent = `Analysing the device… ${pct}%`;
     if (p < 1) {
       requestAnimationFrame(frame);
     } else {
@@ -490,8 +490,8 @@ wizNext.addEventListener('click', () => {
 });
 
 wizBack.addEventListener('click', () => show(step - 1));
-$('[data-cancel]', wiz).addEventListener('click', () => close(document.getElementById('pruvodce')));
+$('[data-cancel]', wiz).addEventListener('click', () => close(document.getElementById('wizard')));
 show(0);
 
 const startWin = document.getElementById(location.hash.slice(1));
-open(startWin?.classList.contains('win') ? startWin.id : 'vitejte');
+open(startWin?.classList.contains('win') ? startWin.id : 'welcome');

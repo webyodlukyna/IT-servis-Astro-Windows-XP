@@ -23,7 +23,7 @@ const jsonLd = [
     description: post.description,
     datePublished: iso,
     dateModified: iso,
-    inLanguage: 'cs',
+    inLanguage: 'en',
     url,
     mainEntityOfPage: url,
     keywords: post.tags.join(', '),
@@ -39,10 +39,10 @@ const jsonLd = [
     ],
   },
 ];
-const day = post.date.toLocaleDateString('cs-CZ');
+const day = post.date.toLocaleDateString('en-US');
 ---
 <!doctype html>
-<html lang="cs">
+<html lang="en">
   <head>
     <Seo title={`${post.title} | ${SITE_NAME}`} description={post.description} path={path} type="article" published={iso} jsonLd={jsonLd} />
   </head>
@@ -52,15 +52,15 @@ const day = post.date.toLocaleDateString('cs-CZ');
         <header class="titlebar">
           <span>📄</span>
           <span class="ttl">{post.title}.txt</span>
-          <a class="close" href="/" aria-label="Zpět na plochu">✕</a>
+          <a class="close" href="/" aria-label="Back to the desktop">✕</a>
         </header>
         <div class="body prose">
           <h1>{post.title}</h1>
           <p class="note">{day} · {post.tags.join(', ')}</p>
           <Content />
           <p class="row">
-            <a class="xp-btn" href="/">Zpět na plochu</a>
-            <a class="xp-btn" href="/#kontakt">Kontakt</a>
+            <a class="xp-btn" href="/">Back to the desktop</a>
+            <a class="xp-btn" href="/#contact">Contact</a>
           </p>
         </div>
       </article>

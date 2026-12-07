@@ -1,55 +1,55 @@
 export const typicalJobs = [
-  'Po aktualizaci nejde spustit PC',
-  'Dochází místo na disku, ale není jasné čím.',
-  'Tiskárna je připojená, ale odmítá tisknout.',
-  'Wi-Fi vypadává nebo je podezřele pomalá.',
-  'Důležitá data nemáte nikde zálohovaná.',
-  'Počítač je plný zbytečných programů.',
-  'Nejde mikrofon, kamera nebo zvuk.',
+  'The PC will not start after an update',
+  'The disk is running out of space and nobody knows why.',
+  'The printer is connected but refuses to print.',
+  'Wi-Fi keeps dropping or is suspiciously slow.',
+  'Your important data is not backed up anywhere.',
+  'The computer is full of programs nobody needs.',
+  'The microphone, camera or sound does not work.',
 ];
 
 export const reasons = [
   {
     icon: 'award',
-    title: 'Zkušenosti z praxe',
-    text: 'Poctivě a spolehlivě, doma i ve firmách. Osobně i na dálku.',
+    title: 'Hands-on experience',
+    text: 'Honest and reliable work, at home and in companies. On site and remotely.',
   },
   {
     icon: 'calculator',
-    title: 'Cena předem',
-    text: 'Dřív než se cokoli začne opravovat, dostanete konkrétní cenu. Vyhneme se následným šokům na faktuře.',
+    title: 'Price upfront',
+    text: 'Before anything gets repaired, you get a concrete price. No nasty surprises on the invoice.',
   },
   {
     icon: 'shield-check',
-    title: 'Data zůstávají vaše',
-    text: 'Do souborů zbytečně nezasahuji a před rizikovým zásahem nejdříve zálohuji. Žádná data neuchovávám a nepředávám nikam dál.',
+    title: 'Your data stays yours',
+    text: 'I do not touch your files unnecessarily and I back up before any risky intervention. I do not keep your data or pass it on to anyone.',
   },
   {
     icon: 'tool',
-    title: 'Upřímné doporučení',
-    text: 'Když se oprava nevyplatí, řekneme si to ihned po diagnostice. Neúčtuji něco u čeho vím, že to váš problém nevyřeší.',
+    title: 'Honest recommendations',
+    text: 'If a repair is not worth it, I will tell you right after the diagnosis. I do not charge for things I know will not solve your problem.',
   },
   {
     icon: 'map-pin',
-    title: 'Osobně i na dálku',
-    text: 'Osobně ve vašem městě a okolí, na dálku po celé republice přes vzdálené přístupy.',
+    title: 'On site and remote',
+    text: 'On site in your city and surroundings, remotely anywhere in the country through remote access.',
   },
 ];
 
 export const steps = [
   {
-    title: 'Napíšete mi',
+    title: 'You write to me',
     description:
-      'Popište, co nefunguje a na jakém zařízení. Pomůže chybová hláška nebo fotka obrazovky. Zbytek zjistím já.',
+      'Describe what is not working and on which device. An error message or a screenshot helps. I will figure out the rest.',
   },
   {
-    title: 'Postup a cena',
+    title: 'Plan and price',
     description:
-      'Ještě než se cokoli začne opravovat, víte, jak se problém vyřeší, jestli stačí vzdálená pomoc a kolik to bude stát.',
+      'Before anything gets repaired, you know how the problem will be solved, whether remote help is enough and how much it will cost.',
   },
   {
-    title: 'Zase to funguje',
+    title: 'It works again',
     description:
-      'Opravu provedu, vysvětlím, co se stalo, a poradím, jak se problému příště vyhnout, třeba pravidelnou zálohou.',
+      'I do the repair, explain what happened and advise how to avoid the problem next time, for example with regular backups.',
   },
 ];

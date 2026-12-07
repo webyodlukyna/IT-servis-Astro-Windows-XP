@@ -8,75 +8,75 @@ export interface Service {
 
 export const SERVICES: Service[] = [
   {
-    id: 'it-servis',
+    id: 'it-repair',
     icon: 'device-desktop',
-    title: 'Počítače a IT servis',
-    summary: 'Opravy, instalace, čištění a zrychlení počítačů a notebooků, nastavení tiskáren a řešení běžných problémů.',
+    title: 'Computers and IT repair',
+    summary: 'Repairs, installation, cleaning and speeding up computers and laptops, printer setup and solving everyday problems.',
     points: [
-      'Instalace a reinstalace Windows, programů a ovladačů',
-      'Odstranění virů a zrychlení pomalého počítače',
-      'Výměna komponent, čištění počítače a notebooku',
-      'Nastavení tiskárny a přenos dat, většinou i na dálku',
+      'Installing and reinstalling Windows, programs and drivers',
+      'Virus removal and speeding up a slow computer',
+      'Replacing components, cleaning computers and laptops',
+      'Printer setup and data transfer, mostly remotely too',
     ],
   },
   {
-    id: 'site',
+    id: 'networks',
     icon: 'wifi',
-    title: 'Sítě a konektivita',
-    summary: 'Domácí i firemní Wi-Fi, routery a sítě, od vypadávajícího signálu až po VPN a oddělení sítí.',
+    title: 'Networks and connectivity',
+    summary: 'Home and business Wi-Fi, routers and networks, from a dropping signal to VPNs and network separation.',
     points: [
-      'Nastavení routeru a Wi-Fi, rozšíření pokrytí',
-      'Diagnostika problémů s připojením',
-      'Návrh domácí a firemní sítě, VLAN',
-      'VPN, vzdálený přístup a sdílení tiskáren v síti',
+      'Router and Wi-Fi setup, extending coverage',
+      'Diagnosing connection problems',
+      'Designing home and business networks, VLANs',
+      'VPN, remote access and printer sharing on the network',
     ],
   },
   {
-    id: 'servery-cloud',
+    id: 'servers-cloud',
     icon: 'server',
-    title: 'Servery, NAS a cloud',
-    summary: 'Domácí servery, NAS a vlastní cloud Nextcloud, aby data zůstala u vás, a správa serverů.',
+    title: 'Servers, NAS and cloud',
+    summary: 'Home servers, NAS and your own Nextcloud cloud so your data stays with you, plus server administration.',
     points: [
-      'Instalace a nastavení NAS a domácího serveru',
-      'Nextcloud jako vlastní cloudové úložiště',
-      'Docker a správa Linux i Windows serverů',
-      'Databáze, monitoring a migrace služeb',
+      'Installing and setting up a NAS and a home server',
+      'Nextcloud as your own cloud storage',
+      'Docker and administration of Linux and Windows servers',
+      'Databases, monitoring and service migrations',
     ],
   },
   {
-    id: 'zabezpeceni',
+    id: 'security',
     icon: 'shield',
-    title: 'Zabezpečení a zálohování',
-    summary: 'Ochrana zařízení a sítě, automatické zálohy a obnova dat, než dojde na nejhorší.',
+    title: 'Security and backups',
+    summary: 'Protection of devices and the network, automatic backups and data recovery before the worst happens.',
     points: [
-      'Automatické zálohování a obnova dat',
-      'Základní zabezpečení počítače, serveru a sítě',
-      'Správa uživatelských účtů a přístupových práv',
-      'Aktualizace operačních systémů a služeb',
+      'Automatic backups and data recovery',
+      'Basic security for the computer, server and network',
+      'Managing user accounts and access rights',
+      'Updating operating systems and services',
     ],
   },
   {
-    id: 'domeny-emaily',
+    id: 'domains-email',
     icon: 'mail',
-    title: 'Domény, e-maily a online služby',
-    summary: 'Doména, DNS a firemní e-maily tak, aby pošta chodila a nekončila ve spamu.',
+    title: 'Domains, email and online services',
+    summary: 'Domain, DNS and business email set up so that mail arrives and does not end up in spam.',
     points: [
-      'Nastavení domény a DNS záznamů',
-      'Firemní e-mailové schránky a e-mailový klient',
-      'Řešení doručování e-mailů, SPF, DKIM a DMARC',
-      'HTTPS a SSL certifikát, migrace e-mailů',
+      'Setting up a domain and DNS records',
+      'Business mailboxes and email clients',
+      'Fixing email delivery, SPF, DKIM and DMARC',
+      'HTTPS and SSL certificates, email migration',
     ],
   },
   {
-    id: 'automatizace',
+    id: 'automation',
     icon: 'settings',
-    title: 'Automatizace a technická výpomoc',
-    summary: 'Skripty, integrace a pomoc s vývojem a také technické problémy, na které ostatní nemají čas nebo chuť.',
+    title: 'Automation and technical help',
+    summary: 'Scripts, integrations and help with development, plus technical problems that others do not have the time or appetite for.',
     points: [
-      'Automatizace opakujících se úkolů, skripty v PowerShellu a Bashi',
-      'Propojování služeb a API integrace',
-      'Pomoc s vývojem a dokončením projektů',
-      'Externí IT podpora pro firmy a technické konzultace',
+      'Automating repetitive tasks, PowerShell and Bash scripts',
+      'Connecting services and API integrations',
+      'Help with development and finishing projects',
+      'External IT support for companies and technical consulting',
     ],
   },
 ];
@@ -88,48 +88,48 @@ export interface Faq {
 
 export const FAQS: Faq[] = [
   {
-    question: 'Musím s počítačem k vám?',
+    question: 'Do I have to bring my computer to you?',
     answer:
-      'Většinu problémů se systémem, programy, e-mailem nebo tiskárnou lze vyřešit na dálku. (TeamViewer, Rychlý pomocník, Vzdálená plocha atd.) U poškozeného hardwaru, vyčištění, výměny komponent nebo třeba instalace sítě je potřeba osobní návštěva. Při první komunikaci společně vybereme nejlepší cestu.',
+      'Most problems with the system, programs, email or a printer can be solved remotely (TeamViewer, Quick Assist, Remote Desktop and so on). Damaged hardware, cleaning, replacing components or installing a network needs a visit in person. At the first contact we will choose the best way together.',
   },
   {
-    question: 'Kolik oprava stojí?',
+    question: 'How much does a repair cost?',
     answer:
-      'Vzhledem k rozmanitosti problémů není možné mít jednotný ceník na každý zásah. Bez vašeho souhlasu ale nic neopravuji a nic neúčtuji. Orientační ceník najdete v okně Ceník, konečnou cenu dostanete až po diagnostice problému, která je nezávazná a zdarma. Doporučuji také prolistovat blog, může tam být řešení, za které byste zbytečně platili.',
+      'Given how varied the problems are, there cannot be a single price list for every job. But I do not repair or charge for anything without your consent. You will find an indicative price list in the Pricing window, and you get the final price after a diagnosis, which is free and non-binding. I also recommend browsing the blog, it may contain a solution you would otherwise pay for.',
   },
   {
-    question: 'Je vzdálená pomoc bezpečná?',
+    question: 'Is remote help safe?',
     answer:
-      'Připojuji se jen s vaším souhlasem, přes bezpečný software. Vy vidíte na své obrazovce, co dělám, a po skončení relaci ukončíme. Nikdy nezasílejte hesla ke službám či k účtům předem! Potřebné přístupy ke službám, popřípadě instalace nutného softwaru, řešíme před zásahem. Je ale nutné dodržet naše domluvená pravidla a nezasahovat do procesu instalací programů, na kterých jsme se nedohodli.',
+      'I connect only with your consent, using secure software. You see on your screen what I am doing and we end the session when I am done. Never send passwords to services or accounts in advance! Any access to services, and the installation of any necessary software, is agreed before the work starts. It is important to stick to the rules we agree on and not to interfere by installing programs we have not discussed.',
   },
   {
-    question: 'Co se stane s mými daty?',
+    question: 'What happens to my data?',
     answer:
-      'Před zásahem, který by mohl data ohrozit, nejdřív řešíme zálohu. Zaručit kompletní obnovu každého poškozeného disku ale nelze, proto doporučuji pravidelné zálohy, které vám pomůžu nastavit.',
+      'Before any intervention that could put data at risk, we deal with a backup first. A full recovery of every damaged disk cannot be guaranteed, which is why I recommend regular backups, and I will help you set them up.',
   },
   {
-    question: 'Proč Nextcloud a ne Google Disk nebo iCloud?',
+    question: 'Why Nextcloud and not Google Drive or iCloud?',
     answer:
-      'U Nextcloudu máte data u sebe, bez měsíčních poplatků za úložiště a s plnou kontrolou nad tím, kdo k nim má přístup. Vyžaduje to ale základní péči, proto zajišťuji i zálohy a aktualizace.',
+      'With Nextcloud your data stays with you, there are no monthly storage fees and you have full control over who can access it. It does need basic care, which is why I also take care of backups and updates.',
   },
   {
-    question: 'Co když se oprava nevyplatí?',
+    question: 'What if a repair is not worth it?',
     answer:
-      'Řeknu vám to rovnou a poradím, co dál: jak zachránit data, co koupit nebo jestli stačí starý počítač zrychlit. Nemá smysl investovat do opravy, která stojí víc než nové zařízení.',
+      'I will tell you straight away and advise what to do next: how to save your data, what to buy or whether it is enough to speed up the old computer. There is no point investing in a repair that costs more than a new device.',
   },
   {
-    question: 'Pomáháte i firmám dlouhodobě?',
+    question: 'Do you also help companies long term?',
     answer:
-      'Ano. Pro firmy zajišťuji externí IT podporu, správu sítí a serverů i technické konzultace. U rozsáhlejších zakázek, migrací a dlouhodobé spolupráce připravím individuální cenovou nabídku předem.',
+      'Yes. For companies I provide external IT support, network and server administration and technical consulting. For larger jobs, migrations and long-term cooperation I prepare an individual quote in advance.',
   },
   {
-    question: 'Nechodí mi e-maily nebo končí ve spamu. Pomůžete?',
+    question: 'My emails are not arriving or end up in spam. Can you help?',
     answer:
-      'Ano. Doručování e-mailů závisí na správném nastavení domény a DNS záznamů, jako jsou SPF, DKIM a DMARC. Zkontroluji nastavení a opravím, co nesedí.',
+      'Yes. Email delivery depends on the correct setup of the domain and DNS records such as SPF, DKIM and DMARC. I will check the setup and fix what does not fit.',
   },
   {
-    question: 'Kde působíte?',
+    question: 'Where do you work?',
     answer:
-      'Osobně ve vašem městě a blízkém okolí, na dálku po celé České republice. U vzdálenější návštěvy se domluvíme předem na podmínkách.',
+      'On site in your city and the nearby area, remotely across the whole country. For a more distant visit we agree on the terms beforehand.',
   },
 ];
